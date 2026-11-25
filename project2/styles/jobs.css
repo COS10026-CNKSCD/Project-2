@@ -1,0 +1,262 @@
+body{
+    margin: 0;
+}
+
+/* Style the introduction box */
+.introduction {
+    font-family:Arial, Helvetica, sans-serif;
+    background-color:#F0EFF4;
+    text-align: center;
+    padding: 50px;
+    margin: 0.1em auto;
+    width:100%;
+}
+.introduction p:first-of-type{
+    color:#006199;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.introduction h1{
+    font-family: 'Inter', sans-serif;
+}
+section h2{
+    color:#006199;
+}
+.overview{
+    margin-left:3em;
+}
+
+/* WHY JOIN US */
+
+.join-us {
+    margin: 60px;
+    display: flow-root;
+}
+
+/* LEFT SIDE */
+.join-us-left {
+    float: left;
+    width: 38%;
+    box-sizing: border-box;
+    padding-right: 30px;
+}
+
+/* RIGHT SIDE */
+.join-us-right {
+    float: right;
+    width: 60%;
+    box-sizing: border-box;
+}
+
+/* SAME HEADING STYLE */
+.join-us-left h2,
+.join-us-right h3 {
+    color: #006199;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-align: left;
+    line-height: 1.2;
+    margin: 0 0 30px 0;
+}
+
+/* LEFT CONTENT */
+.join-us-left p {
+    font-size: 1em;
+    line-height: 1.7;
+    margin: 0 0 20px 0;
+}
+
+.join-us-left h3 {
+    font-size: 1.3em;
+    margin: 25px 0 15px;
+}
+
+/* OFFER LIST */
+.join-us-right ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* FOUR OFFER BOXES */
+.join-us-right li {
+    float: left;
+    width: 48%;
+    margin: 0 2% 20px 0;
+    background-color: #F0EFF4;
+    border-radius: 25px;
+    height: 150px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+
+    /* Center text vertically without flex */
+    align-content: center;
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .join-us {
+        margin: 30px 20px;
+    }
+
+    .join-us-left .join-us-right {
+        float: none;
+        width: 100%;
+        padding-right: 0;
+    }
+
+    .join-us-right {
+        margin-top: 30px;
+    }
+    .join-us-right li {
+        float: none;
+        width: 100%;
+        margin-bottom: 15px;
+        height: auto;
+        min-height: 120px;
+    }
+}
+
+/* SCRUM-29: Aside floated right */
+.job_1 .job-details, .job_2 .job-details {
+    float: right;
+    width: 25%;
+    margin: 10px;
+    padding: 15px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+/* Style the div elements inside the aside section */
+.job_1 .job-details .detail-item, .job_2 .job-details .detail-item {
+    float: none;
+    width: 100%;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+
+/* Make Job 1, Job 2 and Apply have the same box style */
+.job_1, .job_2, .apply {
+    background-color: #F0EFF4;
+    border: 1px solid #D8DCE6;
+    border-radius: 24px;
+    padding: 20px 30px;
+    padding-top: 2.5em;
+    margin: 60px;
+    clear: right;
+}
+
+/* Keep floated job details inside each job box */
+.job_1, .job_2 {
+    display: flow-root;
+    clear: left;
+}
+.job-ref{
+    background-color: #8ACFF8;
+    border:0.1em solid;
+    margin: 2em auto;
+    padding: 0.2em 0.5em;
+    border-radius: 20px;
+    width:fit-content;
+    
+}
+.job-type{
+    background-color:#b7ddf3;
+    border:0.1em solid;
+    margin: 2em auto;
+    padding: 0.2em 0.5em;
+    border-radius: 20px;
+    width:fit-content;
+}
+
+/* Display job type and job reference on the same line */
+.job-type,.job-ref{
+    display: inline-block;
+    margin: 0 10px;
+    transform: none;
+}
+
+h4 + ul{
+    list-style-type: none;
+    line-height: 2;
+}
+aside div:first-of-type,aside div:nth-of-type(2),aside div:last-of-type{
+    text-align: center;
+    border:0.1em solid;
+    margin: 2em auto;
+    padding: 0.2em 0.5em;
+    border-radius: 20px;
+    background-color:#FFFFFF;
+
+}
+h4,h4+ul{
+    clear:left;
+}
+/* Style the job reference number and apply button */
+.ref_num{
+    float: left;
+}
+.click_apply{
+    background-color:#006199;
+    color:rgb(255, 251, 251);
+    border:0.1em solid;
+    border-radius: 20px;
+    width:fit-content;
+    margin: 2em auto;
+    padding: 0.5em 0.5em;
+    display: flex;   /* Use flexbox layout */
+    float: right;
+    text-decoration: none;
+}
+
+
+/* HOW TO APPLY SECTION */
+.apply {
+    background-color: #F0EFF4;
+    border: 1px solid #D8DCE6;
+    border-radius: 24px;
+    padding: 20px 30px;
+    margin: 60px;
+}
+
+.apply .ready-to-impact {
+    font-size: 1rem;
+}
+
+.apply h2 {
+    font-size: 2rem;
+    margin: 0 0 20px;
+    color: #006199;
+}
+
+.apply > p {
+    margin-bottom: 20px;
+}
+
+/* Enable smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+.review-positions {
+    display: inline-block;
+    background-color: #006199;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 24px;
+    text-decoration: none;
+}
+
+.review-positions:hover {
+    background-color: #293650;
+}
+
+.apply li {
+    margin: 15px 10px 15px 0;
+}
+
