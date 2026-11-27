@@ -104,7 +104,7 @@
             <label><input type="radio" name="gender" value="male" required> Male</label><br>
             <label><input type="radio" name="gender" value="female" required> Female</label><br>
             <label><input type="radio" name="gender" value="nonbinary" required> Non-binary</label><br>
-            <label><input type="radio" name="gender" value="prefer_noy_to_say" required> Prefer not to say</label>
+            <label><input type="radio" name="gender" value="prefer_not_to_say" required> Prefer not to say</label>
           </fieldset>
         </fieldset>
 
@@ -205,7 +205,7 @@
                 <h2>Quick Links</h2>
                 <a href="index.html">Home</a>
                 <a href="jobs.html">Jobs</a>
-                <a href="apply.html">Apply</a>
+                <a href="apply.php">Apply</a>
                 <a href="about.html">About us</a>
             </div>
 
