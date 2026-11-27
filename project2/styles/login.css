@@ -1,0 +1,62 @@
+/* Login page - uses the team colours and font */
+.login-page {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    background-color: #F0EFF4;
+    border-radius: 28px;
+}
+
+.login-box h1 {
+    margin: 0 0 24px;
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 1.8rem;
+    color: #006199;
+    text-align: center;
+}
+
+.login-box label {
+    display: block;
+    margin: 16px 0 6px;
+    color: #293650;
+    font-weight: bold;
+}
+
+.login-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid #D8DCE6;
+    border-radius: 24px;
+    font-size: 14px;
+}
+
+.login-box button {
+    width: 100%;
+    height: 42px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 24px;
+    background-color: #293650;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background-color: #006199;
+}
+
+.login-error {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background-color: #fdecea;
+    color: #b00020;
+    font-weight: bold;
+}
