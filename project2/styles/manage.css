@@ -1,0 +1,87 @@
+.management-page {
+    width: calc(100% - 32px);
+    max-width: 1400px;
+    margin: 20px auto;
+}
+
+.management-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 14px;
+    background: #293650;
+    color: white;
+}
+
+.management-heading h1,
+.card h3 {
+    margin-top: 0;
+}
+
+.account-actions,
+.toolbar,
+.form-grid,
+.inline-form {
+    display: flex;
+    gap: 8px;
+}
+
+.toolbar { margin-bottom: 16px; }
+.card { flex: 1; padding: 12px; border: 1px solid #ccc; }
+.form-grid { flex-wrap: wrap; }
+.form-grid > div { flex: 1; min-width: 140px; }
+.card label { display: block; }
+
+.card input,
+.card select,
+.inline-form select {
+    width: 100%;
+    height: 36px;
+}
+
+.btn,
+.card button,
+.inline-form button {
+    height: 36px;
+    padding: 6px 12px;
+    border: 0;
+    cursor: pointer;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.btn-logout,
+.btn-primary,
+.btn-update {
+    background: #293650;
+    color: white;
+}
+
+.btn-secondary { background: #ddd; color: #293650; }
+.btn-danger { width: 100%; background: #a9343c; color: white; }
+.alert { margin-bottom: 16px; padding: 10px; }
+.alert.success { background: #dfefe5; }
+.alert.error { background: #f8dede; }
+.table-wrap { overflow-x: auto; }
+
+.table-wrap table {
+    min-width: 1300px;
+    border-collapse: collapse;
+}
+
+.table-wrap th,
+.table-wrap td {
+    padding: 8px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.table-wrap th {
+    background: #293650;
+    color: white;
+}

@@ -12,7 +12,7 @@ $nav_links = [
 ];
 $is_logged_in = !empty($_SESSION['logged_in']) || !empty($_SESSION['hr_logged_in']);
 if ($is_logged_in) {
-    $nav_links['management.php'] = 'Management';
+    $nav_links['manage.php'] = 'Management';
 }
 ?>
         <!-- ---------- Navigation bar ---------- -->
