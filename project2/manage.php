@@ -140,7 +140,7 @@ $result = $stmt->get_result();
 
 // Configure shared page include variables and render the common page layout.
 $page_title = "HR Management";
-$page_css = ["management.css"];
+$page_css = ["manage.css"];
 include 'header.inc';
 include 'nav.inc';
 ?>
@@ -164,7 +164,7 @@ include 'nav.inc';
         <!-- Search and sort form -->
         <div class="card">
             <h3>Search & Sort EOI Records</h3>
-            <form method="GET" action="management.php">
+            <form method="GET" action="manage.php">
                 <div class="form-grid">
                     <div>
                         <label>Job Reference</label>
@@ -197,7 +197,7 @@ include 'nav.inc';
                 <div style="margin-top: 12px; display: flex; gap: 10px;">
                     <!-- Apply search/sort filters or return to the unfiltered view -->
                     <button type="submit" class="btn-primary">Apply</button>
-                    <a href="management.php" class="btn btn-secondary">Reset</a>
+                    <a href="manage.php" class="btn btn-secondary">Reset</a>
                 </div>
             </form>
         </div>
@@ -205,7 +205,7 @@ include 'nav.inc';
         <!-- Delete all records belonging to one job reference -->
         <div class="card">
             <h3>Delete EOI Records by Job Reference</h3>
-            <form method="POST" action="management.php" onsubmit="return confirm('Delete all EOI records with this job_reference?');">
+            <form method="POST" action="manage.php" onsubmit="return confirm('Delete all EOI records with this job_reference?');">
                 <input type="hidden" name="action" value="delete_by_job">
                 <label>Job Reference</label>
                 <input type="text" name="delete_job_ref" required style="margin-top: 5px;">
@@ -267,7 +267,7 @@ include 'nav.inc';
                                 <td><?= htmlspecialchars($row['status']) ?></td>
                                 <td>
                                     <!-- Form for changing this EOI's status. -->
-                                    <form method="POST" action="management.php?<?= htmlspecialchars($_SERVER['QUERY_STRING']) ?>" class="inline-form">
+                                    <form method="POST" action="manage.php?<?= htmlspecialchars($_SERVER['QUERY_STRING']) ?>" class="inline-form">
                                         <input type="hidden" name="action" value="update_status">
                                         <input type="hidden" name="EOInumber" value="<?= (int)$row['EOInumber'] ?>">
                                         <select name="status">

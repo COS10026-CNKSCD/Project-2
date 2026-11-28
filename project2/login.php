@@ -6,7 +6,7 @@ require_once 'settings.php';          // gives $conn
 
 // Already logged in -> go straight to the management page
 if (!empty($_SESSION['logged_in'])) {
-    header("Location: management.php");
+    header("Location: manage.php");
     exit();
 }
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['username']  = $user['username'];
             $_SESSION['hr_logged_in'] = true;
             $_SESSION['hr_username']  = $user['username'];
-            header("Location: management.php");
+            header("Location: manage.php");
             exit();
         }
         // Same message for wrong user or wrong password
