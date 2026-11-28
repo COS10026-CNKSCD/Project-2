@@ -1,11 +1,14 @@
 <?php
 session_start();
 
-// // 1. Block access if not logged in
-// if (!isset($_SESSION['hr_logged_in']) || $_SESSION['hr_logged_in'] !== true) {
-//     header("Location: login.php");
-//     exit();
-// }
+// 1. Block access if not logged in
+if (
+    (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true)
+    && (!isset($_SESSION['hr_logged_in']) || $_SESSION['hr_logged_in'] !== true)
+) {
+    header("Location: login.php");
+    exit();
+}
 
 require_once("settings.php");
 
@@ -118,13 +121,15 @@ $result = $stmt->get_result();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HR Management - EOI Records</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/management.css">
 </head>
 <body>
 <div class="container">
     <header>
         <h1>HR Management</h1>
         <div>
-            <span><?= htmlspecialchars($_SESSION['hr_username'] ?? 'HR Manager') ?></span>
+            <span><?= htmlspecialchars($_SESSION['hr_username'] ?? $_SESSION['username'] ?? 'HR Manager') ?></span>
             <a href="logout.php" class="btn btn-logout">Log Out</a>
         </div>
     </header>
