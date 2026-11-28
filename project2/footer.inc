@@ -22,7 +22,7 @@ $is_logged_in = !empty($_SESSION['logged_in']);
                 <a href="apply.php">Apply</a>
                 <a href="about.php">About us</a>
 <?php if ($is_logged_in) { ?>
-                <a href="manage.php">Manage EOIs</a>
+                <a href="management.php">Manage EOIs</a>
                 <a href="logout.php">Logout</a>
 <?php } else { ?>
                 <a href="login.php">HR Login</a>
