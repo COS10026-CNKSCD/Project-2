@@ -242,12 +242,18 @@ include 'nav.inc';
                 <?php if ($result->num_rows > 0): ?>
                     <?php while ($row = $result->fetch_assoc()): ?>
                         <?php
-                        // Split both skill fields so each skill can be shown on its own table row.
+                        // Put every selected skill and every other skill on an individual table row.
                         $skills = split_skills($row['skills']);
                         $other_skills = split_skills($row['other_skills']);
-                        $skill_row_count = max(count($skills), count($other_skills), 1);
+                        $skill_rows = array_merge(
+                            array_map(fn($skill) => ['type' => 'skills', 'value' => $skill], $skills),
+                            array_map(fn($skill) => ['type' => 'other_skills', 'value' => $skill], $other_skills)
+                        );
+                        if (empty($skill_rows)) {
+                            $skill_rows = [['type' => '', 'value' => '']];
+                        }
                         ?>
-                        <?php for ($i = 0; $i < $skill_row_count; $i++): ?>
+                        <?php foreach ($skill_rows as $skill_row): ?>
                             <tr>
                                 <!-- Applicant details are repeated beside each individual skill. -->
                                 <td><?= htmlspecialchars($row['EOInumber']) ?></td>
@@ -262,8 +268,8 @@ include 'nav.inc';
                                 <td><?= htmlspecialchars($row['postcode']) ?></td>
                                 <td><?= htmlspecialchars($row['email']) ?></td>
                                 <td><?= htmlspecialchars($row['phone']) ?></td>
-                                <td><?= htmlspecialchars($skills[$i] ?? '') ?></td>
-                                <td><?= htmlspecialchars($other_skills[$i] ?? '') ?></td>
+                                <td><?= $skill_row['type'] === 'skills' ? htmlspecialchars($skill_row['value']) : '' ?></td>
+                                <td><?= $skill_row['type'] === 'other_skills' ? htmlspecialchars($skill_row['value']) : '' ?></td>
                                 <td><?= htmlspecialchars($row['status']) ?></td>
                                 <td>
                                     <!-- Form for changing this EOI's status. -->
@@ -279,7 +285,7 @@ include 'nav.inc';
                                     </form>
                                 </td>
                             </tr>
-                        <?php endfor; ?>
+                        <?php endforeach; ?>
                     <?php endwhile; ?>
                 <?php else: ?>
                     <!-- Message shown when no records match the search filters -->
