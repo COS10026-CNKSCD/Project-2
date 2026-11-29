@@ -1,63 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Apply for job opportunities by completing our online job application form.">
-  <meta name="keywords" content="G03 Clean Energy, job application, employment, careers, renewable energy">
-  <meta name="author" content="C-Group">
+<?php
+// Page configuration
+$page_title = "Apply | G03 Clean Energy";
+$page_description = "Apply for job opportunities by completing our online job application form.";
+$page_keywords = "G03 Clean Energy, job application, employment, careers, renewable energy";
+$page_css = ["apply.css"];
 
-  <title>Apply | G03 Clean Energy</title>
-  <link rel="stylesheet" href="./styles/styles.css">
-  <link rel="stylesheet" href="./styles/apply.css">
-      <!-- Embedded CSS -->
+// Embedded CSS for this page
+$extra_head = '
     <style>
         * {
             font-family: "Trebuchet MS", sans-serif;
         }
-    </style>
-</head>
-<body>  
-        <!-- Navigation bar -->
-        <nav>
-            <!-- Left side: logo and page links -->
-            <div class="nav-left">
+    </style>';
 
-                <!-- Company logo: clicking it returns to the Home page -->
-                <a href="index.html" class="logo">
-                    <img src="images/logo_.png" alt="company_logo">
-                </a>
+// Include the shared page header
+include 'header.inc';
 
-                <!-- Company logo: clicking it returns to the Home page -->
-              <div class="navigation_links">
-                <a href="index.html">Home</a>
-                <a href="jobs.html">Jobs</a>
-                <a href="apply.php" class="active" aria-current="page">Apply</a>
-                <a href="about.html">About us</a>
-              </div>
+// Include the shared navigation bar
+include 'nav.inc';
+?> 
 
-            </div>
-
-            <!-- Right side: search form for job titles or keywords -->
-            <form class="search_form" action="jobs.html" method="get">
-                <input
-                    type="search"
-                    name="keyword"
-                    placeholder="Search jobs or keywords..."
-                    aria-label="Search jobs or keywords">
-
-                <!-- Button that submits the search -->
-                <button type="submit">Search</button>
-            </form>
-
-        </nav>
         
     <section class="theme">
       <img src="./images/logo.jpg" alt="Company Logo" width="200">
 
       <h1 id="applytitle">Job Application Form</h1>
       
-      <form action="process_eoi.php" method="post">
+      <form action="process_eoi.php" method="post" novalidate="novalidate">
 
         <!-- Privacy notice: explaining why or how the data will be used (DOB, gender, home address, phone) -->
         <div class="privacy-notice">
@@ -75,7 +44,7 @@
           <legend>Position Vacancy</legend>
           <p>
             <label for="jobRef">Job Reference Number:</label><br>
-            <input type="text" name="jobRef" id="jobRef" required pattern="^[a-zA-Z0-9]{5}$" placeholder="e.g. AB123">
+            <input type="text" name="jobRef" id="jobRef" placeholder="e.g. AB123">
           </p>
         </fieldset>
 
@@ -85,26 +54,26 @@
 
           <p>
             <label for="firstName">First Name:</label><br>
-            <input type="text" name="firstName" id="firstName" required maxlength="20" pattern="^[A-Za-z]{1,20}$">
+            <input type="text" name="firstName" id="firstName">
           </p>
 
           <p>
             <label for="lastName">Last Name:</label><br>
-            <input type="text" name="lastName" id="lastName" required maxlength="20" pattern="^[A-Za-z]{1,20}$">
+            <input type="text" name="lastName" id="lastName">
           </p>
 
           <p>
             <label for="dob">Date of Birth (dd/mm/yyyy):</label><br>
-            <input type="text" name="dob" id="dob" required pattern="^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[012])\/(19|20)\d\d$" placeholder="dd/mm/yyyy">
+            <input type="text" name="dob" id="dob" placeholder="dd/mm/yyyy">
           </p>
 
           <!-- Gender Fieldset inside Personal Info -->
           <fieldset>
             <legend>Gender</legend>
-            <label><input type="radio" name="gender" value="male" required> Male</label><br>
-            <label><input type="radio" name="gender" value="female" required> Female</label><br>
-            <label><input type="radio" name="gender" value="nonbinary" required> Non-binary</label><br>
-            <label><input type="radio" name="gender" value="prefer_not_to_say" required> Prefer not to say</label>
+            <label><input type="radio" name="gender" value="male"> Male</label><br>
+            <label><input type="radio" name="gender" value="female"> Female</label><br>
+            <label><input type="radio" name="gender" value="nonbinary"> Non-binary</label><br>
+            <label><input type="radio" name="gender" value="prefer_not_to_say"> Prefer not to say</label>
           </fieldset>
         </fieldset>
 
@@ -114,17 +83,17 @@
 
           <p>
             <label for="address">Street Address:</label><br>
-            <input type="text" name="address" id="address" required maxlength="40">
+            <input type="text" name="address" id="address">
           </p>
 
           <p>
             <label for="suburb">Suburb/Town:</label><br>
-            <input type="text" name="suburb" id="suburb" required maxlength="40">
+            <input type="text" name="suburb" id="suburb">
           </p>
 
           <p>
             <label for="state">State:</label><br>
-            <select name="state" id="state" required>
+            <select name="state" id="state">
               <option style="display:none" value="" disabled selected>Select State</option>
               <option value="VIC">VIC</option>
               <option value="NSW">NSW</option>
@@ -139,19 +108,17 @@
 
           <p>
             <label for="postcode">Postcode:</label><br>
-            <input type="text" name="postcode" id="postcode" required pattern="^[0-9]{4}$" maxlength="4" placeholder="3000">
+            <input type="text" name="postcode" id="postcode" placeholder="3000">
           </p>
 
           <p>
             <label for="email">Email:</label><br>
-            <input type="email" name="email" id="email" required>
+            <input type="email" name="email" id="email">
           </p>
 
           <p>
             <label for="phone">Phone Number:</label><br>
             <input type="tel" name="phone" id="phone" 
-                   required pattern="[0-9]{8,12}"
-                   maxlength="12"
                    placeholder="0412345678"
                    inputmode="numeric"
                    title="Please enter 8 to 12 digits without spaces or hyphens.">
@@ -186,45 +153,7 @@
 
     </section>
 
-    <!-- =====================================================
-         5. FOOTER
-         ===================================================== -->
-    <footer class="footer">
-
-        <!-- Top part: 4 columns -->
-        <div class="footer-main">
-
-            <!-- Column 1: company introduction -->
-            <div class="footer-column">
-                <h2>G03 Clean Energy</h2>
-                <p>Delivering clean, safe and sustainable energy solutions for communities.</p>
-            </div>
-
-            <!-- Column 2: quick links to the main pages -->
-            <div class="footer-column">
-                <h2>Quick Links</h2>
-                <a href="index.html">Home</a>
-                <a href="jobs.html">Jobs</a>
-                <a href="apply.php">Apply</a>
-                <a href="about.html">About us</a>
-            </div>
-
-            <!-- Column 3: project links -->
-            <div class="footer-column">
-                <h2>Project Links</h2>
-                <a href="https://student-team-bgzfvh3f.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=subtask" target="_blank" rel="noopener">Jira Board</a>
-                <a href="https://github.com/COS10026-CNKSCD/Project-1" target="_blank" rel="noopener">GitHub Repository</a>
-            </div>
-
-            <!-- Column 4: contact information -->
-            <div class="footer-column">
-                <h2>Contact</h2>
-                <a href="mailto:info@cgroup.com">info@cgroup.com</a>
-                <p>Phone: 0123 456 789</p>
-            </div>
-
-        </div>
-    </footer>
-    
-</body>
-</html>
+<?php
+// Include the shared footer
+include 'footer.inc';
+?>

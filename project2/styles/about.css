@@ -1,9 +1,17 @@
 /*
-Filename: ABOUT.css
+Filename: about.css
 Author: Tong My Thanh Ngan
-Created: 20/10/2026
-Last modified: 20/10/2026
-Description: CSS file for About Page
+Last modified: 25/11/2026
+Description: Styles for the About Us page of G03 Clean Energy.
+
+Sections:
+1. Team introduction and group information
+2. Our Story and group photo
+3. Team member profiles and contributions
+4. Beyond the Code (Fun Facts table)
+5. Acknowledgement of Country
+6. Responsive design
+7. Accessibility and visual improvements
 */
 
 /* 1. Shared page settings ------------------------------------------------ */
@@ -53,6 +61,7 @@ main h3 {
 .team-intro-text h1 {
     color: var(--primary-color);
     font-size: 4rem;
+    text-transform: uppercase;
 }
 
 .group-info {
@@ -100,6 +109,14 @@ main h3 {
 /* group story located in left column */
 .group-story {
     text-align: left;
+}
+
+/* Style the Our Story heading */
+.group-story h2 {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 0;
 }
 
 .group-story > p {
@@ -200,6 +217,15 @@ main h3 {
     color: var(--navy-color);
 }
 
+/* Style member names without using heading elements */
+.member-profile .member-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #293650;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
 /* Highlight Student ID */
 .student-id {
     display: inline-block;
@@ -298,6 +324,166 @@ main h3 {
 .country-acknowledgement-content p {
     width: 60%;
 }
+
+/* =========================================================
+   RESPONSIVE DESIGN - ABOUT PAGE
+   ========================================================= */
+@media screen and (max-width: 768px) {
+
+    /* 1. General page layout */
+    main > section {
+        padding: 32px 16px;
+        box-sizing: border-box;
+    }
+
+    .page-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* 2. Team introduction: one column */
+    .team-intro-section .page-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: stretch;
+    }
+
+    .team-intro-text {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .team-intro-text h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    /* Group information box */
+    .group-info {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 24px 22px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    .group-info ul {
+        padding-left: 22px;
+        padding-right: 0;
+    }
+
+    /* 3. Our Story and Group Photo */
+    .group-story-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+    }
+
+    .group-story {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .group-story blockquote {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .group-photo {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .group-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .group-photo figcaption {
+        text-align: center;
+    }
+
+    /* 4. Member cards: one column */
+    .members-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 20px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .member-profile {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .member-name {
+        font-size: 22px;
+        overflow-wrap: break-word;
+    }
+
+    .member-profile dd,
+    .member-quote {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .student-id {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+    }
+
+    /* 5. Fun Facts table: scroll inside the table */
+    .facts-table-container {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .facts-table {
+        min-width: 640px;
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+    }
+
+    .facts-table th,
+    .facts-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* 6. Acknowledgement of Country */
+    .country-acknowledgement-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .country-acknowledgement-content p {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
 
 
 
