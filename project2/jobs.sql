@@ -2,7 +2,7 @@
 -- Create the jobs table
 USE cgroup_project2;
 CREATE TABLE jobs(
-    job_reference VARCHAR (20) PRIMARY KEY,
+    job_reference VARCHAR(5) PRIMARY KEY,
     title VARCHAR (100) NOT NULL,
     job_type VARCHAR (30) NOT NULL,
     description text NOT NULL,
@@ -15,7 +15,7 @@ CREATE TABLE jobs(
 -- Create the job items table
 CREATE TABLE job_items (
     item_id INT AUTO_INCREMENT PRIMARY KEY,
-    job_reference VARCHAR(20) NOT NULL,
+    job_reference VARCHAR(5) NOT NULL,
     item_type VARCHAR(50) NOT NULL,
     item_text TEXT NOT NULL,
     FOREIGN KEY (job_reference)
