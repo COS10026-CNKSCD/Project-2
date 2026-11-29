@@ -242,12 +242,12 @@ include 'nav.inc';
                 <?php if ($result->num_rows > 0): ?>
                     <?php while ($row = $result->fetch_assoc()): ?>
                         <?php
-                        // Put every selected skill and every other skill on an individual table row.
+                        // Put each selected skill on its own row, keeping other skills together.
                         $skills = split_skills($row['skills']);
-                        $other_skills = split_skills($row['other_skills']);
+                        $other_skills = trim((string)$row['other_skills']);
                         $skill_rows = array_merge(
                             array_map(fn($skill) => ['type' => 'skills', 'value' => $skill], $skills),
-                            array_map(fn($skill) => ['type' => 'other_skills', 'value' => $skill], $other_skills)
+                            $other_skills === '' ? [] : [['type' => 'other_skills', 'value' => $other_skills]]
                         );
                         if (empty($skill_rows)) {
                             $skill_rows = [['type' => '', 'value' => '']];
