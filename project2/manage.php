@@ -18,6 +18,21 @@ require_once("settings.php");
 $message = "";
 $message_type = ""; // success or error
 
+if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token']) || strlen($_SESSION['csrf_token']) !== 64) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrf_token = $_SESSION['csrf_token'];
+$is_manager_action = $_SERVER['REQUEST_METHOD'] === 'POST'
+    && in_array($_POST['action'] ?? '', ['update_status', 'delete_by_job'], true);
+$valid_csrf_token = isset($_POST['csrf_token'])
+    && is_string($_POST['csrf_token'])
+    && hash_equals($csrf_token, $_POST['csrf_token']);
+
+if ($is_manager_action && !$valid_csrf_token) {
+    $message = "Invalid security token. Please reload the page and try again.";
+    $message_type = "error";
+}
+
 // Split comma or semicolon-separated skill values into individual items.
 function split_skills($skills)
 {
@@ -32,7 +47,7 @@ function split_skills($skills)
 }
 
 // Handle status updates submitted from a table row.
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'update_status') {
+if ($is_manager_action && $_POST['action'] === 'update_status' && $valid_csrf_token) {
     // Validate the EOI number and allow only the approved status values.
     $eoi_id = filter_input(INPUT_POST, 'EOInumber', FILTER_VALIDATE_INT);
     $new_status = $_POST['status'] ?? '';
@@ -56,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 // Handle deletion of every EOI record that matches a job reference.
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'delete_by_job') {
+if ($is_manager_action && $_POST['action'] === 'delete_by_job' && $valid_csrf_token) {
     $del_job_ref = trim($_POST['delete_job_ref'] ?? '');
 
     if ($del_job_ref !== '') {
@@ -207,6 +222,7 @@ include 'nav.inc';
             <h3>Delete EOI Records by Job Reference</h3>
             <form method="POST" action="manage.php" onsubmit="return confirm('Delete all EOI records with this job_reference?');">
                 <input type="hidden" name="action" value="delete_by_job">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8') ?>">
                 <label>Job Reference</label>
                 <input type="text" name="delete_job_ref" required style="margin-top: 5px;">
                 <button type="submit" class="btn-danger">Delete Records</button>
@@ -275,6 +291,7 @@ include 'nav.inc';
                                     <!-- Form for changing this EOI's status. -->
                                     <form method="POST" action="manage.php?<?= htmlspecialchars($_SERVER['QUERY_STRING']) ?>" class="inline-form">
                                         <input type="hidden" name="action" value="update_status">
+                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8') ?>">
                                         <input type="hidden" name="EOInumber" value="<?= (int)$row['EOInumber'] ?>">
                                         <select name="status">
                                             <option value="New" <?= $row['status'] === 'New' ? 'selected' : '' ?>>New</option>

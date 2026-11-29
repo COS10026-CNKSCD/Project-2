@@ -1,0 +1,48 @@
+# Security review findings
+
+Reviewed: 2026-11-29
+
+The review found three deployment-dependent concerns. The earlier CSRF issue is fixed in the current code. No confirmed SQL injection or XSS was found in the reviewed PHP files.
+
+| # | Severity | File | Lines | Finding | Status |
+|---|----------|------|-------|---------|--------|
+| 1 | 🟡 MEDIUM | [manage.php](manage.php) | 21-32, 50, 74, 223-225, 291-294 | CSRF protection was missing from status updates and deletion. Both actions now require a matching session token. | Fixed |
+| 2 | 🟡 MEDIUM | [settings.php](settings.php) | 4-5, 11 | The application connects to MySQL as `root` with an empty password. | Present; deployment-dependent |
+| 3 | 🟡 MEDIUM | [header.inc](header.inc), [login.php](login.php), [logout.php](logout.php) | header.inc 5-7; login.php 4; logout.php 1-7 | Session cookie attributes (`Secure`, `HttpOnly`, `SameSite`) are not explicitly configured. | Present; effective risk depends on PHP/server defaults |
+| 4 | 🟡 MEDIUM | [login.php](login.php), [process_eoi.php](process_eoi.php) | login.php 15-29; process_eoi.php 11-230 | The project source does not enforce HTTPS. If the deployed site is available over plain HTTP, login and application data may be exposed in transit. | Deployment-dependent |
+
+## Why these matter and examples
+
+### 1. CSRF — fixed
+
+When a manager is logged in, their browser automatically sends the session cookie with requests to this site. Before the fix, another site could try to make the browser submit a status update or deletion request. The session-bound CSRF token now has to be present and match; otherwise `manage.php` rejects the action. No further action is needed for this finding unless testing shows a problem.
+
+### 2. MySQL root account with an empty password
+
+The application uses the database's most privileged account and supplies no password. This does not by itself prove that an attacker can connect remotely; the actual exposure depends on the database server's network configuration. But if an attacker gains a way to use the database connection, root-level privileges can expose or alter more data than this application needs.
+
+Example: if the database is accidentally exposed to a network, or another local application is compromised, the empty root password may let that access reach all databases rather than only the EOI tables.
+
+Suggested action: use a dedicated database account with a strong password and only the permissions this application needs.
+
+### 3. Session cookie attributes
+
+The code starts sessions but does not explicitly set cookie protections. Actual behavior depends on PHP and server configuration. `Secure` restricts cookies to HTTPS; `HttpOnly` prevents page scripts from reading them; `SameSite` helps limit cross-site cookie sending.
+
+Example: if the site is served over HTTP on a network, a network observer may be able to capture a session cookie if `Secure` is not enabled. If a separate script-injection bug existed, lack of `HttpOnly` could make cookie theft easier; no XSS was confirmed in this review.
+
+Suggested action: configure `HttpOnly` and `SameSite=Lax` (or stricter when compatible), and enable `Secure` when serving over HTTPS. Apply the configuration before every `session_start()`.
+
+### 4. HTTPS is not enforced by the project
+
+This depends on deployment: HTTPS may be configured by Apache or a reverse proxy even though the PHP source does not enforce it. If users can access the site over plain HTTP, the connection is not encrypted.
+
+Example: on an untrusted Wi-Fi network, an on-path observer could read login credentials or applicant details (such as address, date of birth, email, and phone number) submitted over HTTP.
+
+Suggested action: serve the site only over HTTPS, redirect HTTP to HTTPS, and consider HSTS after HTTPS is correctly configured.
+
+## Other checks
+
+- No confirmed SQL injection was found; database queries use prepared statements and the sort field is allowlisted.
+- No confirmed XSS was found; rendered user/database values are generally escaped.
+- The database-password, cookie, and HTTPS findings depend partly on the actual XAMPP/web-server deployment configuration.
