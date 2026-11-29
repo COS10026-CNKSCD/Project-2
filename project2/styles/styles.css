@@ -25,12 +25,22 @@ body {
     font-family: "Trebuchet MS", sans-serif;
 }
 
+/* Images never grow wider than their container (prevents sideways scrolling on phones) */
+img {
+    max-width: 100%;
+}
+
 /* Navigation bar: logo and links on the left, search form on the right */
 nav {
     display: flex;
     justify-content: space-between;          /* places the two sides at opposite ends */
     align-items: center;                     /* vertically centers the logo, links and form */
     padding: 24px 38px;
+}
+/* Highlight the current page */
+.navigation_links a.active {
+    background-color: #293650;
+    color: white;
 }
 
 /* ---------- Left side: logo + page links ---------- */
@@ -141,6 +151,7 @@ nav {
 }
 
 /* Column title */
+.footer-column h2, 
 .footer-column h3 {
     font-family: "Trebuchet MS", sans-serif;
     font-size: 18px;
