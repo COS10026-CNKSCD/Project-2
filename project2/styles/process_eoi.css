@@ -1,0 +1,150 @@
+/* File name: process_eoi.css */
+/* Last modified: 29/11/2026 */
+/* Description: Styling for application result pages */
+
+/* File name: process_eoi.css */
+/* Description: Styling for application result pages */
+
+/* 1. Page background */
+body {
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(to bottom, #ffffff, #dbeafe);
+    color: #293650;
+}
+
+/* 2. Result container */
+.result-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 3. Shared result card */
+.result-card {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    line-height: 1.6;
+}
+
+/* 4. Successful application card */
+.success-card {
+    border-top: 5px solid #2e7d32;
+    text-align: center;
+}
+
+.success-card h1 {
+    color: #2e7d32;
+}
+
+/* 5. Failed application card */
+.failed-card {
+    text-align: center;
+}
+
+.failed-card h1 {
+    color: #c62828;
+    text-align: center;
+}
+
+.failed-card .error-list {
+    text-align: left;
+}
+
+/* 6. EOI number */
+.eoi-number {
+    background-color: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 25px 0;
+}
+
+.eoi-number p {
+    margin: 0;
+}
+
+.eoi-number strong {
+    font-size: 36px;
+    color: #2e7d32;
+}
+
+/* 7. Application details */
+.application-details {
+    background-color: #f0eff4;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.application-details p {
+    margin: 10px 0;
+}
+
+/* 8. Application status */
+.application-status {
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+/* 9. Validation error list */
+.error-list {
+    background-color: #fff1f1;
+    border-radius: 8px;
+    padding: 20px 20px 20px 40px;
+    color: #a61b1b;
+}
+
+.error-list li {
+    margin-bottom: 8px;
+}
+
+/* 10. Return button */
+.return-button {
+    display: inline-block;
+    background-color: #006199;
+    color: #ffffff;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.return-button:hover {
+    background-color: #293650;
+}
+
+/* 11. Responsive layout */
+@media screen and (max-width: 600px) {
+
+    .result-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .result-card {
+        padding: 20px;
+    }
+
+    .result-card h1 {
+        font-size: 24px;
+    }
+
+    .eoi-number strong {
+        font-size: 30px;
+    }
+
+    .application-details {
+        padding: 15px;
+    }
+
+    .return-button {
+        width: 100%;
+    }
+}

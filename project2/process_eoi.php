@@ -9,6 +9,13 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: apply.php");
     exit();
 }
+
+// Page configuration
+$page_title = "Application Result | G03 Clean Energy";
+$page_description = "View the result of your job application.";
+$page_keywords = "G03 Clean Energy, job application, application result";
+$page_css = ["process_eoi.css"];
+
 // ---------------------------------------------------------------------------------------------------
 // 2. Create a function to clean user input
 function clean_input($data) {
@@ -220,16 +227,38 @@ if (isset($_POST["otherSkills"]) &&
 // 5. Check and display validation errors
 if (!empty($errors)) {
 
-    echo "<h1>Application Failed</h1>";
-    echo "<p>Please correct the following errors:</p>";
+    // Include shared page components
+    include 'header.inc';
+    include 'nav.inc';
+    ?>
 
-    echo "<ul>";
+    <main class="result-container">
+        <section class="result-card failed-card">
 
-    foreach ($errors as $error) {
-        echo "<li>" . htmlspecialchars($error) . "</li>";}
+            <h1>Application Failed</h1>
+            <p>Please correct the following errors:</p>
 
-    echo "</ul>";
-    echo "<p><a href='apply.php'>Return to Application Form</a></p>";
+            <!-- Display validation errors -->
+            <ul class="error-list">
+                <?php
+                foreach ($errors as $error) {
+                    echo "<li>" . htmlspecialchars($error) . "</li>";
+                }
+                ?>
+            </ul>
+
+            <!-- Return to the Apply form -->
+            <a href="apply.php" class="return-button">
+                Return to Application Form
+            </a>
+        </section>
+    </main>
+
+    <?php
+    // Include the shared footer
+    include 'footer.inc';
+
+    // Stop processing invalid application data
     exit();
 }
 
@@ -336,23 +365,54 @@ $eoiNumber = mysqli_insert_id($conn);
 
 // ---------------------------------------------------------------------------------------------------
 // 10. Display application confirmation
-echo "<h1>Application Successful</h1>";
+include 'header.inc';
+include 'nav.inc';
+?>
 
-echo "<p>Thank you for submitting your application.</p>";
+<main class="result-container">
+    <section class="result-card success-card">
 
-echo "<p>Your EOI number is: <strong>" .
-     htmlspecialchars((string)$eoiNumber) .
-     "</strong></p>";
+        <h1>Application Successful</h1>
+        <p>Thank you for submitting your application.</p>
 
-echo "<p>Job Reference: " .
-     htmlspecialchars($jobRef) . "</p>";
+        <!-- Display the automatically generated EOI number -->
+        <div class="eoi-number">
+            <p>Your EOI number is:</p>
 
-echo "<p>Applicant Name: " .
-     htmlspecialchars($firstName) . " " .
-     htmlspecialchars($lastName) . "</p>";
+            <strong>
+                <?php echo htmlspecialchars((string)$eoiNumber); ?>
+            </strong>
+        </div>
 
-echo "<p>Application Status: New</p>";
-echo "<p><a href='apply.php'>Return to Application Form</a></p>";
+        <!-- Display application details -->
+        <div class="application-details">
+            <p>
+                <strong>Job Reference:</strong>
+                <?php echo htmlspecialchars($jobRef); ?>
+            </p>
+
+            <p>
+                <strong>Applicant Name:</strong>
+                <?php echo htmlspecialchars($firstName) . " " .
+                           htmlspecialchars($lastName); ?>
+            </p>
+
+            <p>
+                <strong>Application Status:</strong>
+                <span class="application-status">New</span>
+            </p>
+        </div>
+
+        <!-- Return to the application form -->
+        <a href="apply.php" class="return-button">
+            Return to Application Form
+        </a>
+    </section>
+</main>
+
+<?php
+// Include the shared footer
+include 'footer.inc';
 
 // ---------------------------------------------------------------------------------------------------
 // 11. Close the statement and database connection
