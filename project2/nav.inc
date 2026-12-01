@@ -43,6 +43,7 @@ if ($is_logged_in) {
                 <input
                     type="search"
                     name="keyword"
+                    value="<?php echo htmlspecialchars($keyword ?? ''); ?>"
                     placeholder="Search jobs or keywords..."
                     aria-label="Search jobs or keywords">
                 <button type="submit">Search</button>
