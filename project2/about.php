@@ -150,7 +150,7 @@ if ($result) {
         <section class="country-acknowledgement-section">
             <div class="country-acknowledgement-content">
                 <h2>Acknowledgement of Country</h2>
-                <p>Our team acknowledge <strong><u>Aboriginal and Torres Strait Islander peoples</u></strong> as the First Peoples of Australia and recognise their continuing connections to Country, culture, and community. We pay our respects to Elders past and present.</p>
+                <p>Our team acknowledge Aboriginal and Torres Strait Islander peoples as the First Peoples of Australia and recognise their continuing connections to Country, culture, and community. We pay our respects to Elders past and present.</p>
                 <h3>Why this matters</h3>
                 <p>As students working on a project in an Australian educational context, we include this acknowledgement to express respect for the histories, cultures, and continuing contributions of Aboriginal and Torres Strait Islander peoples.</p>
             </div>
