@@ -8,14 +8,47 @@ $page_css = ["jobs.css"];
 // Connect to the database
 require_once "settings.php";
 
-// Retrieve all jobs
-$sql = "SELECT * FROM jobs ORDER BY job_reference";
-$result = mysqli_query($conn, $sql);
+// Retrieve the search keyword from the navigation form
+$keyword = $_GET["keyword"] ?? "";
+$keyword = is_string($keyword) ? trim($keyword) : "";
+
+// Retrieve jobs based on the search keyword
+if ($keyword == "") {
+    $sql = "SELECT * FROM jobs ORDER BY job_reference";
+    $result = mysqli_query($conn, $sql);
+} else {
+    $sql = "SELECT * FROM jobs
+            WHERE title LIKE ?
+            OR job_reference LIKE ?
+            OR description LIKE ?
+            OR EXISTS (
+                SELECT 1 FROM job_items
+                WHERE job_items.job_reference = jobs.job_reference
+                AND item_text LIKE ?
+            )
+            ORDER BY job_reference";
+
+    $search = "%" . $keyword . "%";
+
+    $stmt = mysqli_prepare($conn, $sql);
+
+    mysqli_stmt_bind_param(
+        $stmt, "ssss",
+        $search, $search, $search, $search
+    );
+
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    mysqli_stmt_close($stmt);
+}
 
 // Retrieve all job responsibilities and requirements
 $items_sql = "SELECT * FROM job_items ORDER BY item_id";
 $items_result = mysqli_query($conn, $items_sql);
 
+// Count the number of matching jobs
+$job_count = mysqli_num_rows($result);
 // Group job items by job reference and item type
 $job_items = [];
 
@@ -32,7 +65,7 @@ include "header.inc";
 </header>
 
 <main id="main-content">
-
+ <?php if ($keyword === "") { ?>
     <section class="introduction">
         <p>BUILD A GREENER FUTURE</p>
         <h1>Find your career in clean energy</h1>
@@ -67,6 +100,30 @@ include "header.inc";
         </div>
 
     </section>
+
+    <?php } else { ?>
+
+        <!-- Search results summary -->
+        <section class="overview" id="open-positions">
+            <h2>Search Results</h2>
+
+            <p>
+                <?php echo $job_count; ?>
+                <?php echo $job_count === 1 ? "job" : "jobs"; ?>
+                found for "<?php echo htmlspecialchars($keyword); ?>".
+            </p>
+
+            <?php if ($job_count === 0) { ?>
+                <p>No matching jobs found. Try a different job title or keyword.</p>
+            <?php } ?>
+
+            <a href="jobs.php" class="review-positions">
+                View all jobs
+            </a>
+        </section>
+
+    <?php } ?>
+
     <!-- Display jobs dynamically -->
     <?php while ($job = mysqli_fetch_assoc($result)) { ?>
 
@@ -151,7 +208,7 @@ include "header.inc";
         </section>
 
     <?php } ?>
-
+    <?php if ($keyword === "") { ?>
     <!-- How to Apply -->
     <section class="apply">
         <p class="ready-to-impact">READY TO MAKE AN IMPACT?</p>
@@ -172,6 +229,7 @@ include "header.inc";
             <li>Complete and submit your application.</li>
         </ol>
     </section>
+    <?php } ?>
 </main>
 
 <?php
