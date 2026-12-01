@@ -141,18 +141,22 @@ main h3 {
     text-align: right;
 }
 
+/* Group photo with a visible border */
+.group-photo {
+    border: 2px solid #D8DCE6;
+    border-radius: 8px;
+}
+
+/* Make the image fit inside the figure */
 .group-photo img {
     display: block;
     width: 100%;
-    border-radius: 8px;
 }
 
 /* Photo caption */
 .group-photo figcaption {
-    margin-top: 12px;
+    padding: 12px;
     text-align: center;
-    color: var(--text-color);
-    font-size: 0.875rem;
 }
 
 /* --------------------- 3. TEAM MEMBER QUOTE + DEFINITION LIST --------------------- */
@@ -202,11 +206,6 @@ main h3 {
     border-bottom: 1px solid var(--border-color);
 }
 
-.member-profile h3 {
-    font-size: 1.7rem;
-    text-align: center;
-}
-
 .member-profile dd {
     margin: 0 0 12px;
     /* break a long string of text at any point when needed */
@@ -224,6 +223,7 @@ main h3 {
     color: #293650;
     margin-top: 12px;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 /* Highlight Student ID */
