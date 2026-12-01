@@ -40,6 +40,19 @@
     height: 36px;
 }
 
+.inline-form select {
+    flex: 0 0 180px;
+    width: 180px;
+}
+
+.inline-form {
+    width: 280px;
+}
+
+.inline-form button {
+    flex-shrink: 0;
+}
+
 .btn,
 .card button,
 .inline-form button {
@@ -79,6 +92,12 @@
     padding: 8px;
     border: 1px solid #ccc;
     text-align: left;
+}
+
+.table-wrap th:last-child,
+.table-wrap td:last-child {
+    width: 300px;
+    min-width: 300px;
 }
 
 .table-wrap th {
