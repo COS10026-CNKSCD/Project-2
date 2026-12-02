@@ -1,35 +1,28 @@
 /* =========================================================
    SHARED STYLES (used by every page)
+ 
    Sections in this file:
-   1. Header / navigation bar
-   2. Search form
-   3. Footer
-   4. Keyboard accessibility
-   5. Responsive navigation & footer
-
+1. Header / navigation bar
+2. Search form
+ 
    Team design notes:
      Font:              "Trebuchet MS", sans-serif
      Box background:    #F0EFF4 (light grey), #293650 (dark blue)
      Text colors:       black, #006199 (blue)
    ========================================================= */
-
+ 
 /* Make width and height include padding and border (easier to size boxes) */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
 /* =========================================================
-   1. HEADER / NAVIGATION
+1. HEADER / NAVIGATION
    ========================================================= */
 /* Remove the default browser margin (8px) for consistent layout of the nav bar across all pages. */
 body {
     margin: 0;
     font-family: "Trebuchet MS", sans-serif;
-}
-
-/* Images never grow wider than their container (prevents sideways scrolling on phones) */
-img {
-    max-width: 100%;
 }
 
 /* Navigation bar: logo and links on the left, search form on the right */
@@ -89,9 +82,9 @@ nav {
 }
 
 /* =========================================================
-   2. SEARCH FORM
+2. SEARCH FORM
    ========================================================= */
-
+ 
 /* Puts the search input and the button in a horizontal row */
 .search_form {
     display: flex;
@@ -123,7 +116,7 @@ nav {
 }
 
 /* =========================================================
-   3. FOOTER
+3. FOOTER
    ========================================================= */
 
 /* Footer box: same style as the projects box (grey, rounded on all corners) */
@@ -193,9 +186,8 @@ nav {
     color: #444444;
     margin: 0;
 }
-
 /* =========================================================
-   4. KEYBOARD ACCESSIBILITY
+4. KEYBOARD ACCESSIBILITY
    ========================================================= */
 
 /* Show a visible outline when users navigate with the keyboard */
@@ -204,81 +196,4 @@ button:focus-visible,
 input:focus-visible {
     outline: 3px solid #006199;
     outline-offset: 3px;
-}
-
-/* =========================================================
-   5. RESPONSIVE NAVIGATION & FOOTER
-   ========================================================= */
-
-@media screen and (max-width: 900px) {
-    nav {
-        flex-direction: column;
-        padding: 20px 16px;
-        gap: 16px;
-    }
-
-    .nav-left {
-        flex-direction: column;
-        gap: 12px;
-        width: 100%;
-    }
-
-    .navigation_links {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .navigation_links a {
-        padding: 8px 14px;
-    }
-
-    .search_form {
-        width: 100%;
-        max-width: 420px;
-        gap: 10px;
-    }
-
-    .search_form input[type="search"] {
-        width: auto;
-        min-width: 0;
-        flex: 1;
-    }
-
-    .search_form button {
-        flex-shrink: 0;
-    }
-
-    .footer {
-        padding: 28px 20px;
-    }
-
-    .footer-main {
-        flex-direction: column;
-        gap: 24px;
-    }
-}
-@media screen and (max-width: 600px) {
-
-    /* Navigation links */
-    .navigation_links a {
-        font-size: 14px;
-        padding: 8px 12px;
-    }
-
-    /* Search input */
-    .search_form input[type="search"] {
-        font-size: 16px;
-    }
-
-    /* Footer */
-    .footer {
-        margin: 32px 16px;
-    }
-
-    /* Prevent footer text from overflowing */
-    .footer-column {
-        min-width: 0;
-        overflow-wrap: break-word;
-    }
 }
