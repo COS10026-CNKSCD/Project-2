@@ -8,52 +8,66 @@ $page_css = ["jobs.css"];
 // Connect to the database
 require_once "settings.php";
 
-// Retrieve the search keyword from the navigation form
-$keyword = $_GET["keyword"] ?? "";
-$keyword = is_string($keyword) ? trim($keyword) : "";
+// Enable exceptions for database queries
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
-// Retrieve jobs based on the search keyword
-if ($keyword == "") {
-    $sql = "SELECT * FROM jobs ORDER BY job_reference";
-    $result = mysqli_query($conn, $sql);
-} else {
-    $sql = "SELECT * FROM jobs
-            WHERE title LIKE ?
-            OR job_reference LIKE ?
-            OR description LIKE ?
-            OR EXISTS (
-                SELECT 1 FROM job_items
-                WHERE job_items.job_reference = jobs.job_reference
-                AND item_text LIKE ?
-            )
-            ORDER BY job_reference";
+try {
+    // Retrieve the search keyword from the navigation form
+    $keyword = $_GET["keyword"] ?? "";
+    $keyword = is_string($keyword) ? trim($keyword) : "";
 
-    $search = "%" . $keyword . "%";
+    // Retrieve jobs based on the search keyword
+    if ($keyword === "") {
+        $sql = "SELECT * FROM jobs ORDER BY job_reference";
+        $result = mysqli_query($conn, $sql);
+    } else {
+        $sql = "SELECT * FROM jobs
+                WHERE title LIKE ?
+                OR job_reference LIKE ?
+                OR description LIKE ?
+                OR EXISTS (
+                    SELECT 1 FROM job_items
+                    WHERE job_items.job_reference = jobs.job_reference
+                    AND item_text LIKE ?
+                )
+                ORDER BY job_reference";
 
-    $stmt = mysqli_prepare($conn, $sql);
+        $search = "%" . $keyword . "%";
 
-    mysqli_stmt_bind_param(
-        $stmt, "ssss",
-        $search, $search, $search, $search
-    );
+        $stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+        mysqli_stmt_bind_param(
+            $stmt, "ssss",
+            $search, $search, $search, $search
+        );
 
-    mysqli_stmt_close($stmt);
-}
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
-// Retrieve all job responsibilities and requirements
-$items_sql = "SELECT * FROM job_items ORDER BY item_id";
-$items_result = mysqli_query($conn, $items_sql);
+        mysqli_stmt_close($stmt);
+    }
 
-// Count the number of matching jobs
-$job_count = mysqli_num_rows($result);
-// Group job items by job reference and item type
-$job_items = [];
+    // Retrieve all job responsibilities and requirements
+    $items_sql = "SELECT * FROM job_items ORDER BY item_id";
+    $items_result = mysqli_query($conn, $items_sql);
 
-while ($item = mysqli_fetch_assoc($items_result)) {
-    $job_items[$item["job_reference"]][$item["item_type"]][] = $item["item_text"];
+    // Count the number of matching jobs
+    $job_count = mysqli_num_rows($result);
+
+    // Group job items by job reference and item type
+    $job_items = [];
+
+    while ($item = mysqli_fetch_assoc($items_result)) {
+        $job_items[$item["job_reference"]][$item["item_type"]][] = $item["item_text"];
+    }
+
+} catch (mysqli_sql_exception $e) {
+    // Log the database error
+    error_log($e->getMessage());
+
+    // Display a user-friendly error message
+    http_response_code(500);
+    exit("Unable to load jobs at the moment. Please try again later.");
 }
 
 // Include the shared header
@@ -105,6 +119,7 @@ include "header.inc";
 
         <!-- Search results summary -->
         <section class="overview" id="open-positions">
+            <h1>Job Search</h1>
             <h2>Search Results</h2>
 
             <p>
