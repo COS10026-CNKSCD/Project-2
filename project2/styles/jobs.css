@@ -1,60 +1,24 @@
-<<<<<<< HEAD
-body{
+body {
     margin: 0;
 }
 
 /* Style the introduction box */
 .introduction {
-    font-family:Arial, Helvetica, sans-serif;
-    background-color:#F0EFF4;
-    text-align: center;
-    padding: 50px;
-    margin: 0.1em auto;
-    width:100%;
-}
-.introduction p:first-of-type{
-    color:#006199;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-.introduction h1{
-    font-family: 'Inter', sans-serif;
-}
-section h2{
-    color:#006199;
-}
-.overview{
-    margin-left:3em;
-=======
-
-/*
-Filename: jobs.css
-Description: Styles for the dynamic Jobs page of G03 Clean Energy.
-*/
-
-/* Page typography */
-body {
-    margin: 0;
-    font-family: "Trebuchet MS", sans-serif;
-    letter-spacing: 0.05px;
-}
-
-input, button, select, textarea {
-    font-family: inherit;
-}
-
-/* INTRODUCTION AND OVERVIEW */
-
-.introduction {
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #F0EFF4;
     text-align: center;
     padding: 50px;
     margin: 0.1em auto;
     width: 100%;
-    box-sizing: border-box;
 }
 
 .introduction p:first-of-type {
     color: #006199;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.introduction h1 {
+    font-family: 'Inter', sans-serif;
 }
 
 section h2 {
@@ -65,11 +29,6 @@ section h2 {
     margin-left: 3em;
 }
 
-.overview p {
-    line-height: 1.6;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
-}
-
 /* WHY JOIN US */
 
 .join-us {
@@ -77,11 +36,7 @@ section h2 {
     display: flow-root;
 }
 
-<<<<<<< HEAD
 /* LEFT SIDE */
-=======
-/* Left side */
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-left {
     float: left;
     width: 38%;
@@ -89,22 +44,14 @@ section h2 {
     padding-right: 30px;
 }
 
-<<<<<<< HEAD
 /* RIGHT SIDE */
-=======
-/* Right side */
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-right {
     float: right;
     width: 60%;
     box-sizing: border-box;
 }
 
-<<<<<<< HEAD
 /* SAME HEADING STYLE */
-=======
-/* Heading styles */
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-left h2,
 .join-us-right h3 {
     color: #006199;
@@ -115,10 +62,7 @@ section h2 {
     margin: 0 0 30px 0;
 }
 
-<<<<<<< HEAD
 /* LEFT CONTENT */
-=======
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-left p {
     font-size: 1em;
     line-height: 1.7;
@@ -130,21 +74,14 @@ section h2 {
     margin: 25px 0 15px;
 }
 
-<<<<<<< HEAD
 /* OFFER LIST */
-=======
-/* Offer list */
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-right ul {
     list-style-type: none;
     padding: 0;
     margin: 0;
 }
 
-<<<<<<< HEAD
 /* FOUR OFFER BOXES */
-=======
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .join-us-right li {
     float: left;
     width: 48%;
@@ -155,66 +92,15 @@ section h2 {
     padding: 20px;
     box-sizing: border-box;
     text-align: center;
-<<<<<<< HEAD
 
     /* Center text vertically without flex */
-=======
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     align-content: center;
     font-size: 1em;
     line-height: 1.5;
 }
 
-<<<<<<< HEAD
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .join-us {
-        margin: 30px 20px;
-    }
-
-    .join-us-left .join-us-right {
-        float: none;
-        width: 100%;
-        padding-right: 0;
-    }
-
-    .join-us-right {
-        margin-top: 30px;
-    }
-    .join-us-right li {
-        float: none;
-        width: 100%;
-        margin-bottom: 15px;
-        height: auto;
-        min-height: 120px;
-    }
-}
-
 /* SCRUM-29: Aside floated right */
 .job_1 .job-details, .job_2 .job-details {
-=======
-/* DYNAMIC JOB CARDS */
-
-/* Shared style for all job cards */
-.job-card, .apply {
-    background-color: #F0EFF4;
-    border: 1px solid #D8DCE6;
-    border-radius: 24px;
-    padding: 20px 30px;
-    padding-top: 2.5em;
-    margin: 60px;
-    clear: right;
-}
-
-/* Keep floated elements inside each job card */
-.job-card {
-    display: flow-root;
-    clear: left;
-}
-
-/* Float job details to the right */
-.job-card .job-details {
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     float: right;
     width: 25%;
     margin: 10px;
@@ -225,20 +111,13 @@ section h2 {
     box-sizing: border-box;
 }
 
-<<<<<<< HEAD
 /* Style the div elements inside the aside section */
 .job_1 .job-details .detail-item, .job_2 .job-details .detail-item {
-=======
-/* Style individual job details */
-.job-card .job-details .detail-item {
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     float: none;
     width: 100%;
     margin: 10px 0;
     box-sizing: border-box;
-<<<<<<< HEAD
 }
-
 
 /* Make Job 1, Job 2 and Apply have the same box style */
 .job_1, .job_2, .apply {
@@ -256,103 +135,51 @@ section h2 {
     display: flow-root;
     clear: left;
 }
-.job-ref{
-    background-color: #8ACFF8;
-    border:0.1em solid;
-    margin: 2em auto;
-    padding: 0.2em 0.5em;
-    border-radius: 20px;
-    width:fit-content;
-    
-}
-.job-type{
-    background-color:#b7ddf3;
-    border:0.1em solid;
-    margin: 2em auto;
-    padding: 0.2em 0.5em;
-    border-radius: 20px;
-    width:fit-content;
-}
 
-/* Display job type and job reference on the same line */
-.job-type,.job-ref{
-=======
-    text-align: center;
-    border: 0.1em solid;
-    padding: 0.2em 0.5em;
-    border-radius: 20px;
-    background-color: #FFFFFF;
-}
-
-/* Job reference label */
 .job-ref {
     background-color: #8ACFF8;
     border: 0.1em solid;
+    margin: 2em auto;
     padding: 0.2em 0.5em;
     border-radius: 20px;
     width: fit-content;
 }
 
-/* Job type label */
 .job-type {
     background-color: #b7ddf3;
     border: 0.1em solid;
+    margin: 2em auto;
     padding: 0.2em 0.5em;
     border-radius: 20px;
     width: fit-content;
 }
 
-/* Display labels on the same line */
+/* Display job type and job reference on the same line */
 .job-type, .job-ref {
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     display: inline-block;
     margin: 0 10px;
     transform: none;
 }
 
-<<<<<<< HEAD
-h4 + ul{
+h4 + ul {
     list-style-type: none;
     line-height: 2;
 }
-aside div:first-of-type,aside div:nth-of-type(2),aside div:last-of-type{
+
+aside div:first-of-type, aside div:nth-of-type(2), aside div:last-of-type {
     text-align: center;
-    border:0.1em solid;
+    border: 0.1em solid;
     margin: 2em auto;
     padding: 0.2em 0.5em;
     border-radius: 20px;
-    background-color:#FFFFFF;
-
-}
-h4,h4+ul{
-    clear:left;
-}
-/* Style the job reference number and apply button */
-.ref_num{
-    float: left;
-}
-.click_apply{
-    background-color:#006199;
-    color:rgb(255, 251, 251);
-    border:0.1em solid;
-    border-radius: 20px;
-    width:fit-content;
-    margin: 2em auto;
-    padding: 0.5em 0.5em;
-    display: flex;   /* Use flexbox layout */
-=======
-/* Responsibilities and requirements */
-.job-card h4 + ul {
-    list-style-type: none;
-    line-height: 2;
+    background-color: #FFFFFF;
 }
 
-.job-card h4,
-.job-card h4 + ul {
+h4, h4 + ul {
     clear: left;
 }
 
-/* Application reference and button */
+/* Style the job reference number and apply button */
 .ref_num {
     float: left;
 }
@@ -364,14 +191,11 @@ h4,h4+ul{
     border-radius: 20px;
     width: fit-content;
     margin: 2em auto;
-    padding: 0.5em;
-    display: flex;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
+    padding: 0.5em 0.5em;
+    display: flex;   /* Use flexbox layout */
     float: right;
     text-decoration: none;
 }
-
-<<<<<<< HEAD
 
 /* HOW TO APPLY SECTION */
 .apply {
@@ -380,12 +204,6 @@ h4,h4+ul{
     border-radius: 24px;
     padding: 20px 30px;
     margin: 60px;
-=======
-/* HOW TO APPLY */
-
-.apply {
-    padding: 20px 30px;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 }
 
 .apply .ready-to-impact {
@@ -394,131 +212,4 @@ h4,h4+ul{
 
 .apply h2 {
     font-size: 2rem;
-    margin: 0 0 20px;
-    color: #006199;
-}
-
-.apply > p {
-    margin-bottom: 20px;
-}
-
-/* Enable smooth scrolling */
-html {
-    scroll-behavior: smooth;
-}
-
-.review-positions {
-    display: inline-block;
-    background-color: #006199;
-    color: white;
-    padding: 15px 25px;
-    border-radius: 24px;
-    text-decoration: none;
-}
-
-.review-positions:hover {
-    background-color: #293650;
-}
-
-.apply li {
-    margin: 15px 10px 15px 0;
-}
-
-<<<<<<< HEAD
-=======
-/* ACCESSIBILITY */
-
-/* Highlight links when they receive focus */
-.click_apply:focus,
-.review-positions:focus {
-    outline: 3px solid #293650;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 768px) {
-
-    /* Reduce introduction spacing */
-    .introduction {
-        padding: 30px 20px;
-    }
-
-    .overview {
-        margin: 30px 20px;
-    }
-
-    /* Stack the Why Join Us columns */
-    .join-us {
-        margin: 30px 20px;
-    }
-
-    .join-us-left, .join-us-right {
-        float: none;
-        width: 100%;
-        padding-right: 0;
-    }
-
-    .join-us-right {
-        margin-top: 30px;
-    }
-
-    .join-us-left h2,
-    .join-us-right h3 {
-        font-size: 1.8em;
-    }
-
-    .join-us-right li {
-        float: none;
-        width: 100%;
-        margin-bottom: 15px;
-        height: auto;
-        min-height: 120px;
-    }
-
-    /* Reduce spacing around job cards */
-    .job-card, .apply {
-        margin: 30px 20px;
-        padding: 20px;
-    }
-
-    /* Stack job details above requirements */
-    .job-card .job-details {
-        float: none;
-        width: 100%;
-        margin: 20px 0;
-    }
-
-    /* Reduce list indentation */
-    .job-card ul, .apply ul, .apply ol {
-        padding-left: 20px;
-    }
-
-    /* Adjust job labels */
-    .job-ref, .job-type {
-        margin: 5px 5px 5px 0;
-    }
-
-    /* Stack application reference and button */
-    .ref_num {
-        float: none;
-    }
-
-    .click_apply {
-        float: none;
-        width: 100%;
-        justify-content: center;
-        margin: 15px 0 0;
-        padding: 12px;
-        box-sizing: border-box;
-    }
-
-    .apply h2 {
-        font-size: 1.6rem;
-    }
-
-    .review-positions {
-        display: block;
-        text-align: center;
-    }
-}
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
+    margin:
