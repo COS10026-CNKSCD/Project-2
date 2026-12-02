@@ -686,16 +686,6 @@ Sections in this file (same order as the page):
         max-width: 100%;
     }
 
-<<<<<<< HEAD
-    /* 5. Latest News */
-    .news-section {
-        padding: 32px 16px;
-        box-sizing: border-box;
-    }
-
-    .news-grid,
-    .news-right {
-=======
     /* 5. Hero: chữ và nút nằm dưới đáy ảnh, không đè nhau */
     .hero-image {
         height: 600px;
@@ -751,29 +741,10 @@ Sections in this file (same order as the page):
 
     .news-right {
         float: none;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
         width: 100%;
-<<<<<<< HEAD
-        min-width: 0;
-    }
-
-    .news-card-link {
-        display: block;
-        width: 100%;
-        min-width: 0;
-    }
-
-    .news-card {
-        position: relative;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        box-sizing: border-box;
-        overflow: hidden;
-=======
         height: auto;
     }
 
@@ -788,7 +759,6 @@ Sections in this file (same order as the page):
 
     .news-card {
         width: 100%;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     }
 
     .news-main {
@@ -796,28 +766,6 @@ Sections in this file (same order as the page):
     }
 
     .news-secondary {
-<<<<<<< HEAD
-        height: 280px;
-}
-
-    .news-card img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .news-content {
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    .news-content h3 {
-        font-size: 22px;
-    }
-
-    .news-content p {
-        font-size: 15px;
-=======
         height: 240px;
     }
 
@@ -827,6 +775,5 @@ Sections in this file (same order as the page):
 
     .news-content p {
         font-size: 14px;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
     }
 }
