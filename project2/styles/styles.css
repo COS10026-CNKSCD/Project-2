@@ -25,6 +25,14 @@ body {
     font-family: "Trebuchet MS", sans-serif;
 }
 
+<<<<<<< HEAD
+=======
+/* Images never grow wider than their container (prevents sideways scrolling on phones) */
+img {
+    max-width: 100%;
+}
+
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 /* Navigation bar: logo and links on the left, search form on the right */
 nav {
     display: flex;
@@ -32,6 +40,14 @@ nav {
     align-items: center;                     /* vertically centers the logo, links and form */
     padding: 24px 38px;
 }
+<<<<<<< HEAD
+=======
+/* Highlight the current page */
+.navigation_links a.active {
+    background-color: #293650;
+    color: white;
+}
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 
 /* ---------- Left side: logo + page links ---------- */
 
@@ -141,6 +157,10 @@ nav {
 }
 
 /* Column title */
+<<<<<<< HEAD
+=======
+.footer-column h2, 
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .footer-column h3 {
     font-family: "Trebuchet MS", sans-serif;
     font-size: 18px;

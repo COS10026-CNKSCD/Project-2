@@ -30,6 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['logged_in'] = true;
             $_SESSION['user_id']   = $user['user_id'];
             $_SESSION['username']  = $user['username'];
+<<<<<<< HEAD
+=======
+            $_SESSION['hr_logged_in'] = true;
+            $_SESSION['hr_username']  = $user['username'];
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
             header("Location: manage.php");
             exit();
         }

@@ -1,8 +1,15 @@
 <?php
 require_once 'settings.php';          // gives $conn (made by Member 2)
 
+<<<<<<< HEAD
 $page_title = "About Us";
 $page_css   = ["about.css"];
+=======
+$page_title = "About Us | G03 Clean Energy";
+$page_description = "Meet the COS10026 student team behind the G03 Clean Energy website.";
+$page_keywords = "COS10026, G03 Clean Energy, About Us, team, members, project contributions";
+$page_css = ["about.css"];
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 $extra_head = '
     <!-- Embedded CSS -->
     <style>
@@ -29,7 +36,11 @@ if ($result) {
         <section class="team-intro-section">
             <div class="page-container">
                 <div class="team-intro-text">
+<<<<<<< HEAD
                     <h1>ABOUT OUR TEAM</h1>
+=======
+                    <h1>About Our Team</h1>
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
                 </div>
 
                 <!-- The requirement for nested list -->
@@ -52,7 +63,11 @@ if ($result) {
 
                     <!-- Left column: Group story -->
                     <div class="group-story">
+<<<<<<< HEAD
 
+=======
+                        <h2>Our Story</h2>
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
                         <p>Four individuals, different personalities, but one shared goal.</p>
                         <p>Throughout this project, we learned to collaborate, overcome challenges, and turn our ideas into a website.</p>
 
@@ -63,7 +78,11 @@ if ($result) {
                         </blockquote>
                     </div>
                     <figure class="group-photo">
+<<<<<<< HEAD
                         <img src="./images/group_photo.jpg" alt="group_photo">
+=======
+                        <img src="./images/group_photo.jpg" alt="Four members of the COS10026 web project team at Swinburne Can Tho">
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
                         <figcaption>Figure 1. Our COS10026 project team</figcaption>
                     </figure>
                 </div>
@@ -81,7 +100,11 @@ if ($result) {
                 <dl class="members-list">
 <?php foreach ($members as $m) { ?>
                     <div class="member-profile">
+<<<<<<< HEAD
                         <dt><h3><?php echo htmlspecialchars($m['member_name']); ?></h3></dt>
+=======
+                        <dt class="member-name"><?php echo htmlspecialchars($m['member_name']); ?></dt>
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
                         <dd><span class="student-id">Student ID: <?php echo htmlspecialchars($m['student_id']); ?></span></dd>
                         <dd><strong>Role:</strong> <?php echo htmlspecialchars($m['member_role']); ?></dd>
                         <dd><strong>Project Part 1:</strong> <?php echo htmlspecialchars($m['p1_contribution']); ?></dd>
@@ -150,7 +173,11 @@ if ($result) {
         <section class="country-acknowledgement-section">
             <div class="country-acknowledgement-content">
                 <h2>Acknowledgement of Country</h2>
+<<<<<<< HEAD
                 <p>Our team acknowledge <strong><u>Aboriginal and Torres Strait Islander peoples</u></strong> as the First Peoples of Australia and recognise their continuing connections to Country, culture, and community. We pay our respects to Elders past and present.</p>
+=======
+                <p>Our team acknowledge Aboriginal and Torres Strait Islander peoples as the First Peoples of Australia and recognise their continuing connections to Country, culture, and community. We pay our respects to Elders past and present.</p>
+>>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
                 <h3>Why this matters</h3>
                 <p>As students working on a project in an Australian educational context, we include this acknowledgement to express respect for the histories, cultures, and continuing contributions of Aboriginal and Torres Strait Islander peoples.</p>
             </div>
