@@ -40,7 +40,6 @@ CREATE TABLE `eoi` (
   `postcode` char(4) NOT NULL,
   `email` varchar(100) NOT NULL,
   `phone` varchar(12) NOT NULL,
-  `skills` varchar(255) DEFAULT NULL,
   `other_skills` text DEFAULT NULL,
   `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -62,9 +61,23 @@ ALTER TABLE `eoi`
 --
 -- AUTO_INCREMENT for table `eoi`
 --
+
 ALTER TABLE `eoi`
   MODIFY `EOInumber` int(11) NOT NULL AUTO_INCREMENT;
+
+CREATE TABLE IF NOT EXISTS eoi_skills (
+    EOInumber INT NOT NULL,
+    skill VARCHAR(20) NOT NULL,
+    PRIMARY KEY (EOInumber, skill),
+    FOREIGN KEY (EOInumber)
+        REFERENCES eoi(EOInumber)
+        ON DELETE CASCADE
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_general_ci;
+
 COMMIT;
+
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

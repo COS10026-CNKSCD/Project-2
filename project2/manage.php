@@ -111,10 +111,18 @@ $allowed_sort_columns = [
 $sort_by  = in_array($_GET['sort_by'] ?? '', $allowed_sort_columns, true) ? $_GET['sort_by'] : 'EOInumber';
 $sort_dir = (strtoupper($_GET['sort_dir'] ?? '') === 'DESC') ? 'DESC' : 'ASC';
 
-// Select all fields needed by the HR management table.
-$sql = "SELECT EOInumber, job_reference, first_name, last_name, date_of_birth, gender,
-               address, suburb, state, postcode, email, phone, skills, other_skills, status
+// Select EOI details and retrieve skills from the normalised table.
+$sql = "SELECT EOInumber, job_reference, first_name, last_name,
+               date_of_birth, gender, address, suburb, state,
+               postcode, email, phone,
+               (
+                   SELECT GROUP_CONCAT(skill ORDER BY skill SEPARATOR ', ')
+                   FROM eoi_skills
+                   WHERE eoi_skills.EOInumber = eoi.EOInumber
+               ) AS skills,
+               other_skills, status
         FROM eoi";
+        
 // Build prepared-query conditions only for fields that contain search text.
 $conditions = [];
 $params = [];
