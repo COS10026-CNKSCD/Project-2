@@ -1,7 +1,7 @@
 <?php
 // file name: process_eoi.php
 // created: 25/11/2026
-// last modified: 27/11/2026
+// last modified: 01/12/2026
 // description: validating the Apply Form and save an EOI to database
 
 // 1. Check if the form is submitted
@@ -217,11 +217,38 @@ if (!is_array($skills)) {
 $skillsText = implode(", ", $selectedSkills);
 
 // 4.13. Validate Other Skills
-if (isset($_POST["otherSkills"]) &&
-    !is_string($_POST["otherSkills"])) {
+if (isset($_POST["otherSkills"]) && !is_string($_POST["otherSkills"])) {
     $errors[] = "Invalid other skills input.";
 } else if (strlen($otherSkills) > 60000) {
     $errors[] = "Other skills input is too long.";}
+
+// 4.14. Check if the job reference exists in the database
+if (empty($errors)) {
+    // Connect to the database
+    require_once "settings.php";
+
+    $query = "SELECT job_reference FROM jobs WHERE job_reference = ?";
+    $checkJob = $conn->prepare($query);
+
+    if (!$checkJob) {
+        $errors[] = "Unable to prepare the job reference query.";
+
+    } else if (!$checkJob->bind_param("s", $jobRef)) {
+        $errors[] = "Unable to bind the job reference.";
+
+    } else if (!$checkJob->execute()) {
+        $errors[] = "Unable to execute the job reference query.";
+
+    } else if (!$checkJob->store_result()) {
+        $errors[] = "Unable to retrieve the query result.";
+    
+    } else if ($checkJob->num_rows == 0) {
+        $errors[] = "Job reference number does not exist.";
+    }
+    if ($checkJob) {
+        $checkJob->close();
+    }
+}
 
 // ---------------------------------------------------------------------------------------------------
 // 5. Check and display validation errors
@@ -241,16 +268,12 @@ if (!empty($errors)) {
             <!-- Display validation errors -->
             <ul class="error-list">
                 <?php
-                foreach ($errors as $error) {
-                    echo "<li>" . htmlspecialchars($error) . "</li>";
-                }
+                foreach ($errors as $error) {echo "<li>" . htmlspecialchars($error) . "</li>";}
                 ?>
             </ul>
 
             <!-- Return to the Apply form -->
-            <a href="apply.php" class="return-button">
-                Return to Application Form
-            </a>
+            <a href="apply.php" class="return-button">Return to Application Form</a>
         </section>
     </main>
 
@@ -258,16 +281,16 @@ if (!empty($errors)) {
     // Include the shared footer
     include 'footer.inc';
 
+    if (isset($conn)) {
+        mysqli_close($conn);
+    }
+
     // Stop processing invalid application data
     exit();
 }
 
 // ---------------------------------------------------------------------------------------------------
-// Step 6. Connect to the database
-require_once "settings.php";
-
-// ---------------------------------------------------------------------------------------------------
-// Step 7. Create the EOI table if it does not exist
+// 7. Create the EOI table if it does not exist
 $createTable = "CREATE TABLE IF NOT EXISTS eoi (
     EOInumber INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     job_reference VARCHAR(5) NOT NULL,
@@ -297,7 +320,6 @@ if (!$result) {
 
 // ---------------------------------------------------------------------------------------------------
 // 8. Insert application data using prepared statements
-
 // 8.1. Create the SQL INSERT query
 $sql = "INSERT INTO eoi (
     job_reference,
