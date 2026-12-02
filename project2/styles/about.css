@@ -1,11 +1,4 @@
 /*
-<<<<<<< HEAD
-Filename: ABOUT.css
-Author: Tong My Thanh Ngan
-Created: 20/10/2026
-Last modified: 20/10/2026
-Description: CSS file for About Page
-=======
 Filename: about.css
 Author: Tong My Thanh Ngan
 Last modified: 25/11/2026
@@ -19,7 +12,6 @@ Sections:
 5. Acknowledgement of Country
 6. Responsive design
 7. Accessibility and visual improvements
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 */
 
 /* 1. Shared page settings ------------------------------------------------ */
@@ -69,10 +61,7 @@ main h3 {
 .team-intro-text h1 {
     color: var(--primary-color);
     font-size: 4rem;
-<<<<<<< HEAD
-=======
     text-transform: uppercase;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 }
 
 .group-info {
@@ -122,8 +111,6 @@ main h3 {
     text-align: left;
 }
 
-<<<<<<< HEAD
-=======
 /* Style the Our Story heading */
 .group-story h2 {
     font-size: 1.875rem;
@@ -132,7 +119,6 @@ main h3 {
     margin-top: 0;
 }
 
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .group-story > p {
     color: var(--text-color);
     font-size: 1.2rem;
@@ -155,12 +141,6 @@ main h3 {
     text-align: right;
 }
 
-<<<<<<< HEAD
-.group-photo img {
-    display: block;
-    width: 100%;
-    border-radius: 8px;
-=======
 /* Group photo with a visible border */
 .group-photo {
     border: 2px solid #D8DCE6;
@@ -171,20 +151,12 @@ main h3 {
 .group-photo img {
     display: block;
     width: 100%;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 }
 
 /* Photo caption */
 .group-photo figcaption {
-<<<<<<< HEAD
-    margin-top: 12px;
-    text-align: center;
-    color: var(--text-color);
-    font-size: 0.875rem;
-=======
     padding: 12px;
     text-align: center;
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 }
 
 /* --------------------- 3. TEAM MEMBER QUOTE + DEFINITION LIST --------------------- */
@@ -234,14 +206,6 @@ main h3 {
     border-bottom: 1px solid var(--border-color);
 }
 
-<<<<<<< HEAD
-.member-profile h3 {
-    font-size: 1.7rem;
-    text-align: center;
-}
-
-=======
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 .member-profile dd {
     margin: 0 0 12px;
     /* break a long string of text at any point when needed */
@@ -252,8 +216,6 @@ main h3 {
     color: var(--navy-color);
 }
 
-<<<<<<< HEAD
-=======
 /* Style member names without using heading elements */
 .member-profile .member-name {
     font-size: 24px;
@@ -264,7 +226,6 @@ main h3 {
     text-align: center;
 }
 
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 /* Highlight Student ID */
 .student-id {
     display: inline-block;
@@ -364,8 +325,6 @@ main h3 {
     width: 60%;
 }
 
-<<<<<<< HEAD
-=======
 /* =========================================================
    RESPONSIVE DESIGN - ABOUT PAGE
    ========================================================= */
@@ -526,7 +485,6 @@ main h3 {
 }
 
 
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
 
 
 
