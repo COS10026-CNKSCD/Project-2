@@ -1,9 +1,17 @@
 /*
-Filename: ABOUT.css
+Filename: about.css
 Author: Tong My Thanh Ngan
-Created: 20/10/2026
-Last modified: 20/10/2026
-Description: CSS file for About Page
+Last modified: 25/11/2026
+Description: Styles for the About Us page of G03 Clean Energy.
+
+Sections:
+1. Team introduction and group information
+2. Our Story and group photo
+3. Team member profiles and contributions
+4. Beyond the Code (Fun Facts table)
+5. Acknowledgement of Country
+6. Responsive design
+7. Accessibility and visual improvements
 */
 
 /* 1. Shared page settings ------------------------------------------------ */
@@ -53,6 +61,7 @@ main h3 {
 .team-intro-text h1 {
     color: var(--primary-color);
     font-size: 4rem;
+    text-transform: uppercase;
 }
 
 .group-info {
@@ -102,6 +111,14 @@ main h3 {
     text-align: left;
 }
 
+/* Style the Our Story heading */
+.group-story h2 {
+    font-size: 1.875rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
 .group-story > p {
     color: var(--text-color);
     font-size: 1.2rem;
@@ -124,18 +141,22 @@ main h3 {
     text-align: right;
 }
 
+/* Group photo with a visible border */
+.group-photo {
+    border: 2px solid #D8DCE6;
+    border-radius: 8px;
+}
+
+/* Make the image fit inside the figure */
 .group-photo img {
     display: block;
     width: 100%;
-    border-radius: 8px;
 }
 
 /* Photo caption */
 .group-photo figcaption {
-    margin-top: 12px;
+    padding: 12px;
     text-align: center;
-    color: var(--text-color);
-    font-size: 0.875rem;
 }
 
 /* --------------------- 3. TEAM MEMBER QUOTE + DEFINITION LIST --------------------- */
@@ -185,11 +206,6 @@ main h3 {
     border-bottom: 1px solid var(--border-color);
 }
 
-.member-profile h3 {
-    font-size: 1.7rem;
-    text-align: center;
-}
-
 .member-profile dd {
     margin: 0 0 12px;
     /* break a long string of text at any point when needed */
@@ -198,6 +214,16 @@ main h3 {
 
 .member-profile dd strong {
     color: var(--navy-color);
+}
+
+/* Style member names without using heading elements */
+.member-profile .member-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #293650;
+    margin-top: 12px;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
 /* Highlight Student ID */
@@ -298,6 +324,166 @@ main h3 {
 .country-acknowledgement-content p {
     width: 60%;
 }
+
+/* =========================================================
+   RESPONSIVE DESIGN - ABOUT PAGE
+   ========================================================= */
+@media screen and (max-width: 768px) {
+
+    /* 1. General page layout */
+    main > section {
+        padding: 32px 16px;
+        box-sizing: border-box;
+    }
+
+    .page-container {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    /* 2. Team introduction: one column */
+    .team-intro-section .page-container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: stretch;
+    }
+
+    .team-intro-text {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .team-intro-text h1 {
+        font-size: 36px;
+        line-height: 1.2;
+    }
+
+    /* Group information box */
+    .group-info {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 24px 22px;
+        box-sizing: border-box;
+        overflow-wrap: anywhere;
+    }
+
+    .group-info ul {
+        padding-left: 22px;
+        padding-right: 0;
+    }
+
+    /* 3. Our Story and Group Photo */
+    .group-story-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+    }
+
+    .group-story {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .group-story blockquote {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .group-photo {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    .group-photo img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .group-photo figcaption {
+        text-align: center;
+    }
+
+    /* 4. Member cards: one column */
+    .members-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        gap: 20px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .member-profile {
+        width: 100%;
+        min-width: 0;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .member-name {
+        font-size: 22px;
+        overflow-wrap: break-word;
+    }
+
+    .member-profile dd,
+    .member-quote {
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .student-id {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
+    }
+
+    /* 5. Fun Facts table: scroll inside the table */
+    .facts-table-container {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .facts-table {
+        min-width: 640px;
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+    }
+
+    .facts-table th,
+    .facts-table td {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    /* 6. Acknowledgement of Country */
+    .country-acknowledgement-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .country-acknowledgement-content p {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
 
 
 
