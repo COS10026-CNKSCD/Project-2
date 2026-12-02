@@ -213,8 +213,6 @@ if (!is_array($skills)) {
             $errors[] = "Invalid skill selected.";}
     }
 }
-// Convert the skills array into a string
-$skillsText = implode(", ", $selectedSkills);
 
 // 4.13. Validate Other Skills
 if (isset($_POST["otherSkills"]) && !is_string($_POST["otherSkills"])) {
@@ -304,7 +302,7 @@ $createTable = "CREATE TABLE IF NOT EXISTS eoi (
     postcode CHAR(4) NOT NULL,
     email VARCHAR(100) NOT NULL,
     phone VARCHAR(12) NOT NULL,
-    skills VARCHAR(255) DEFAULT NULL,
+    -- skills VARCHAR(255) DEFAULT NULL,
     other_skills TEXT DEFAULT NULL,
     status ENUM('New', 'Current', 'Final') NOT NULL DEFAULT 'New'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
@@ -314,6 +312,25 @@ $result = mysqli_query($conn, $createTable);
 
 if (!$result) {
     echo "<p>Unable to create the EOI table.</p>";
+    mysqli_close($conn);
+    exit();
+}
+
+// Create the EOI skills table if it does not exist
+$createSkillsTable = "CREATE TABLE IF NOT EXISTS eoi_skills (
+    EOInumber INT NOT NULL,
+    skill VARCHAR(20) NOT NULL,
+    PRIMARY KEY (EOInumber, skill),
+    FOREIGN KEY (EOInumber)
+        REFERENCES eoi(EOInumber)
+        ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_general_ci";
+
+$result = mysqli_query($conn, $createSkillsTable);
+
+if (!$result) {
+    echo "<p>Unable to create the EOI skills table.</p>";
     mysqli_close($conn);
     exit();
 }
@@ -333,9 +350,8 @@ $sql = "INSERT INTO eoi (
     postcode,
     email,
     phone,
-    skills,
     other_skills
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
 // 8.2. Prepare the SQL statement
 $stmt = $conn->prepare($sql);
@@ -348,7 +364,7 @@ if (!$stmt) {
 
 // 8.3. Bind form data to the placeholders
 $bindResult = $stmt->bind_param(
-    "sssssssssssss",
+    "ssssssssssss",
     $jobRef,
     $firstName,
     $lastName,
@@ -360,7 +376,6 @@ $bindResult = $stmt->bind_param(
     $postcode,
     $email,
     $phone,
-    $skillsText,
     $otherSkills
 );
 
@@ -371,19 +386,70 @@ if (!$bindResult) {
     exit();
 }
 
-// 8.4. Execute the SQL statement
+// Start a database transaction
+if (!mysqli_begin_transaction($conn)) {
+    echo "<p>Unable to start the transaction.</p>";
+    $stmt->close();
+    mysqli_close($conn);
+    exit();
+}
+
+// 8.4. Execute the EOI INSERT statement
 $result = $stmt->execute();
 
 if (!$result) {
+    mysqli_rollback($conn);
+
     echo "<p>Unable to save your application.</p>";
     $stmt->close();
     mysqli_close($conn);
     exit();
 }
 
-// ---------------------------------------------------------------------------------------------------
 // 9. Get the automatically generated EOI number
 $eoiNumber = mysqli_insert_id($conn);
+
+// 9.1. Insert selected skills into the eoi_skills table
+$saved = true;
+
+if (!empty($selectedSkills)) {
+
+    $skillQuery = "INSERT INTO eoi_skills (EOInumber, skill)
+                   VALUES (?, ?)";
+
+    $skillStmt = $conn->prepare($skillQuery);
+
+    if (!$skillStmt) {
+        $saved = false;
+
+    } else {
+        foreach ($selectedSkills as $skill) {
+            if (!$skillStmt->bind_param("is", $eoiNumber, $skill)) {
+                $saved = false;
+                break;
+            } else if (!$skillStmt->execute()) {
+                $saved = false;
+                break;
+            }
+        }
+        $skillStmt->close();
+    }
+}
+
+// 9.2. Commit the transaction if all inserts succeeded
+if ($saved) {
+    $saved = mysqli_commit($conn);
+}
+
+// Roll back the transaction if an operation failed
+if (!$saved) {
+    mysqli_rollback($conn);
+
+    echo "<p>Unable to save your application.</p>";
+    $stmt->close();
+    mysqli_close($conn);
+    exit();
+}
 
 // ---------------------------------------------------------------------------------------------------
 // 10. Display application confirmation
