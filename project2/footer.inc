@@ -33,11 +33,7 @@ $is_logged_in = !empty($_SESSION['logged_in']);
             <div class="footer-column">
                 <h3>Project Links</h3>
                 <a href="https://student-team-bgzfvh3f.atlassian.net/jira/software/projects/SCRUM/boards/1?filter=&groupBy=subtask" target="_blank" rel="noopener">Jira Board</a>
-<<<<<<< HEAD
-                <a href="https://github.com/COS10026-CNKSCD/Project-1" target="_blank" rel="noopener">GitHub Repository</a>
-=======
                 <a href="https://github.com/COS10026-CNKSCD/Project-2" target="_blank" rel="noopener">GitHub Repository</a>
->>>>>>> 6ab2bd2eb3ecf469bdaaf2ae0c489214d61c2c0f
             </div>
 
             <!-- Column 4: contact information -->
