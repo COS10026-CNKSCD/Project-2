@@ -49,6 +49,7 @@ body {
     background-color: #edf5ff;
 }
 
+<<<<<<< HEAD
 
 /* Privacy Notice */
 .privacy-notice {
@@ -68,6 +69,8 @@ body {
     margin-bottom: 0;
 }
 
+=======
+>>>>>>> f12fc603814bc99f832b88800a3c18c2731c34d9
 /* Spacing for input rows/paragraphs */
 .theme p {
     margin-bottom: 16px;
