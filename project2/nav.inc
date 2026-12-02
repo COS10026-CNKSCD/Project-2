@@ -15,7 +15,7 @@ if ($is_logged_in) {
     $nav_links['manage.php'] = 'Management';
 }
 ?>
-        <!-- ---------- Navigation bar ---------- -->
+        <!-- Navigation bar -->
         <nav>
             <!-- Left side: logo and page links -->
             <div class="nav-left">
