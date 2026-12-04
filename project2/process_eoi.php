@@ -1,13 +1,18 @@
 <?php
 // file name: process_eoi.php
 // created: 25/11/2026
-// last modified: 01/12/2026
+// last modified: 05/12/2026
 // description: validating the Apply Form and save an EOI to database
 
 // 1. Check if the form is submitted
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: apply.php");
     exit();
+}
+
+// Start a session to retain submitted form data
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
 }
 
 // Page configuration
@@ -251,6 +256,22 @@ if (empty($errors)) {
 // ---------------------------------------------------------------------------------------------------
 // 5. Check and display validation errors
 if (!empty($errors)) {
+    // Temporarily store submitted form data in the session
+    $_SESSION["eoi_form_data"] = array(
+        "jobRef" => $jobRef,
+        "firstName" => $firstName,
+        "lastName" => $lastName,
+        "dob" => $dob,
+        "gender" => $gender,
+        "address" => $address,
+        "suburb" => $suburb,
+        "state" => $state,
+        "postcode" => $postcode,
+        "email" => $email,
+        "phone" => $phone,
+        "skills" => $selectedSkills,
+        "otherSkills" => $otherSkills
+    );
 
     // Include shared page components
     include 'header.inc';
@@ -450,6 +471,9 @@ if (!$saved) {
     mysqli_close($conn);
     exit();
 }
+
+// Clear stored form data after successful submission
+unset($_SESSION["eoi_form_data"]);
 
 // ---------------------------------------------------------------------------------------------------
 // 10. Display application confirmation
