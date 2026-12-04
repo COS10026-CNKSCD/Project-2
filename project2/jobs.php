@@ -31,8 +31,9 @@ try {
                     AND item_text LIKE ?
                 )
                 ORDER BY job_reference";
-
-        $search = "%" . $keyword . "%";
+        // Escape SQL wildcard characters in user input
+        $escaped_keyword = addcslashes($keyword, "\\%_");
+        $search = "%" . $escaped_keyword . "%";
 
         $stmt = mysqli_prepare($conn, $sql);
 
