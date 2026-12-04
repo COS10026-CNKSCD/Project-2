@@ -40,6 +40,20 @@
     height: 36px;
 }
 
+.card .delete-commitment {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.card .delete-commitment input {
+    flex: 0 0 auto;
+    width: auto;
+    height: auto;
+    margin: 3px 0 0;
+}
+
 .inline-form select {
     flex: 0 0 180px;
     width: 180px;

@@ -74,7 +74,13 @@ if ($is_manager_action && $_POST['action'] === 'update_status' && $valid_csrf_to
 if ($is_manager_action && $_POST['action'] === 'delete_by_job' && $valid_csrf_token) {
     $del_job_ref = trim($_POST['delete_job_ref'] ?? '');
 
-    if ($del_job_ref !== '') {
+    if ($del_job_ref === '') {
+        $message = "Please enter a job reference to delete.";
+        $message_type = "error";
+    } elseif (($_POST['confirm_delete'] ?? '') !== 'yes') {
+        $message = "Please confirm that you understand these EOI records will be permanently deleted.";
+        $message_type = "error";
+    } else {
         $stmt = $conn->prepare("DELETE FROM eoi WHERE job_reference = ?");
         $stmt->bind_param("s", $del_job_ref);
         if ($stmt->execute()) {
@@ -91,9 +97,6 @@ if ($is_manager_action && $_POST['action'] === 'delete_by_job' && $valid_csrf_to
             $message_type = "error";
         }
         $stmt->close();
-    } else {
-        $message = "Please enter a job reference to delete.";
-        $message_type = "error";
     }
 }
 
@@ -228,11 +231,15 @@ include 'nav.inc';
         <!-- Delete all records belonging to one job reference -->
         <div class="card">
             <h3>Delete EOI Records by Job Reference</h3>
-            <form method="POST" action="manage.php" onsubmit="return confirm('Delete all EOI records with this job_reference?');">
+            <form method="POST" action="manage.php">
                 <input type="hidden" name="action" value="delete_by_job">
                 <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8') ?>">
                 <label>Job Reference</label>
                 <input type="text" name="delete_job_ref" required style="margin-top: 5px;">
+                <label class="delete-commitment">
+                    <input type="checkbox" name="confirm_delete" value="yes" required>
+                    <span>I understand this permanently deletes all EOI records for this job reference.</span>
+                </label>
                 <button type="submit" class="btn-danger">Delete Records</button>
             </form>
         </div>
