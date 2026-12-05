@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Dec 03, 2026 at 02:56 PM
+-- Generation Time: Dec 05, 2026 at 04:52 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -20,35 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `cgroup_project2`
 --
-CREATE DATABASE IF NOT EXISTS `cgroup_project2` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `cgroup_project2`;
-
--- --------------------------------------------------------
-
---
--- Table structure for table `about`
---
-
-CREATE TABLE `about` (
-  `member_no` int(11) NOT NULL,
-  `member_name` varchar(100) NOT NULL,
-  `student_id` varchar(20) NOT NULL,
-  `member_role` text NOT NULL,
-  `p1_contribution` text NOT NULL,
-  `p2_contribution` text NOT NULL,
-  `quote_vi` text NOT NULL,
-  `quote_en` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `about`
---
-
-INSERT INTO `about` (`member_no`, `member_name`, `student_id`, `member_role`, `p1_contribution`, `p2_contribution`, `quote_vi`, `quote_en`) VALUES
-(1, 'Trần Hồng Vy Ái', '106391519', 'Code development and GitHub management; responsible for coordinating the final submission', 'Responsible for the development, testing, and styling of index.html page.', 'Built the shared PHP includes (header, navigation, footer), converted the Home and About pages to PHP, and built the HR login and logout with sessions.', 'Khi đời cho bạn những quả chanh, hãy vắt chúng vào mắt kẻ thù của bạn!', 'When life gives you lemons, squeeze them into the eyes of your enemies!'),
-(2, 'Tống Mỹ Thanh Ngân', '106216298', 'Code development and testing; responsible for checking functionality and fixing issues.', 'Responsible for the development, testing, and styling of the about.html page.', 'Developed the EOI application system using PHP and MySQL, designed the EOI table, configured the shared database connection, and implemented server-side validation, input sanitisation and prepared statements.', 'Khi mọi chuyện đều không suôn sẻ, cứ rẽ trái thôi!', 'When nothing goes right, go left!'),
-(3, 'Trần Bảo Ngọc', '106390804', 'Code development and documentation; responsible for reviewing and improving project content.', 'Responsible for the development, testing, and styling of jobs.html page.', 'Responsible for the development, testing, and styling of the dynamic jobs.php page, designing the jobs database tables, and implementing secure keyword search using PHP and MySQL.', 'Học thật nhanh, làm thật giỏi, cút thật lẹ!', 'Learn fast, work smart, get out quick!'),
-(4, 'Hứa Triều Vĩ', '106393243', 'Code development and testing; responsible for reviewing the final project and providing feedback.', 'Responsible for the development, testing, and styling of apply.html page.', 'Built the HR management page (manage.php) and its page-specific stylesheet (styles/manage.css), including EOI search, sorting, status updates, and deletion by job reference.', 'Biết rằng mình phải chết cũng chính là biết rằng mình phải sống.', 'Memento mori.');
 
 -- --------------------------------------------------------
 
@@ -159,6 +130,76 @@ INSERT INTO `job_items` (`item_id`, `job_reference`, `item_type`, `item_text`) V
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `members`
+--
+
+CREATE TABLE `members` (
+  `member_no` int(11) NOT NULL,
+  `member_name` varchar(100) NOT NULL,
+  `student_id` varchar(20) NOT NULL,
+  `member_role` text NOT NULL,
+  `quote_vi` text NOT NULL,
+  `quote_en` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`member_no`, `member_name`, `student_id`, `member_role`, `quote_vi`, `quote_en`) VALUES
+(1, 'Trần Hồng Vy Ái', '106391519', 'Code development and GitHub management; responsible for coordinating the final submission', 'Khi đời cho bạn những quả chanh, hãy vắt chúng vào mắt kẻ thù của bạn!', 'When life gives you lemons, squeeze them into the eyes of your enemies!'),
+(2, 'Tống Mỹ Thanh Ngân', '106216298', 'Code development and testing; responsible for checking functionality and fixing issues.', 'Khi mọi chuyện đều không suôn sẻ, cứ rẽ trái thôi!', 'When nothing goes right, go left!'),
+(3, 'Trần Bảo Ngọc', '106390804', 'Code development and documentation; responsible for reviewing and improving project content.', 'Học thật nhanh, làm thật giỏi, cút thật lẹ!', 'Learn fast, work smart, get out quick!'),
+(4, 'Hứa Triều Vĩ', '106393243', 'Code development and testing; responsible for reviewing the final project and providing feedback.', 'Biết rằng mình phải chết cũng chính là biết rằng mình phải sống.', 'Memento mori.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `member_contributions`
+--
+
+CREATE TABLE `member_contributions` (
+  `member_no` int(11) NOT NULL,
+  `project_no` tinyint(4) NOT NULL,
+  `contribution` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `member_contributions`
+--
+
+INSERT INTO `member_contributions` (`member_no`, `project_no`, `contribution`) VALUES
+(1, 1, 'Responsible for the development, testing, and styling of index.html page.'),
+(1, 2, 'Built the shared PHP includes (header, navigation, footer), converted the Home and About pages to PHP, and built the HR login and logout with sessions.'),
+(2, 1, 'Responsible for the development, testing, and styling of the about.html page.'),
+(2, 2, 'Developed the EOI application system using PHP and MySQL, designed the EOI table, configured the shared database connection, and implemented server-side validation, input sanitisation and prepared statements.'),
+(3, 1, 'Responsible for the development, testing, and styling of jobs.html page.'),
+(3, 2, 'Responsible for the development, testing, and styling of the dynamic jobs.php page, designing the jobs database tables, and implementing secure keyword search using PHP and MySQL.'),
+(4, 1, 'Responsible for the development, testing, and styling of apply.html page.'),
+(4, 2, 'Built the HR management page (manage.php) and its page-specific stylesheet (styles/manage.css), including EOI search, sorting, status updates, and deletion by job reference.');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `projects`
+--
+
+CREATE TABLE `projects` (
+  `project_no` tinyint(4) NOT NULL,
+  `project_name` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `projects`
+--
+
+INSERT INTO `projects` (`project_no`, `project_name`) VALUES
+(1, 'Project Part 1'),
+(2, 'Project Part 2');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `users`
 --
 
@@ -178,12 +219,6 @@ INSERT INTO `users` (`user_id`, `username`, `password_hash`) VALUES
 --
 -- Indexes for dumped tables
 --
-
---
--- Indexes for table `about`
---
-ALTER TABLE `about`
-  ADD PRIMARY KEY (`member_no`);
 
 --
 -- Indexes for table `eoi`
@@ -209,6 +244,26 @@ ALTER TABLE `jobs`
 ALTER TABLE `job_items`
   ADD PRIMARY KEY (`item_id`),
   ADD KEY `job_reference` (`job_reference`);
+
+--
+-- Indexes for table `members`
+--
+ALTER TABLE `members`
+  ADD PRIMARY KEY (`member_no`),
+  ADD UNIQUE KEY `student_id` (`student_id`);
+
+--
+-- Indexes for table `member_contributions`
+--
+ALTER TABLE `member_contributions`
+  ADD PRIMARY KEY (`member_no`,`project_no`),
+  ADD KEY `project_no` (`project_no`);
+
+--
+-- Indexes for table `projects`
+--
+ALTER TABLE `projects`
+  ADD PRIMARY KEY (`project_no`);
 
 --
 -- Indexes for table `users`
@@ -254,6 +309,13 @@ ALTER TABLE `eoi_skills`
 --
 ALTER TABLE `job_items`
   ADD CONSTRAINT `job_items_ibfk_1` FOREIGN KEY (`job_reference`) REFERENCES `jobs` (`job_reference`);
+
+--
+-- Constraints for table `member_contributions`
+--
+ALTER TABLE `member_contributions`
+  ADD CONSTRAINT `member_contributions_ibfk_1` FOREIGN KEY (`member_no`) REFERENCES `members` (`member_no`) ON DELETE CASCADE,
+  ADD CONSTRAINT `member_contributions_ibfk_2` FOREIGN KEY (`project_no`) REFERENCES `projects` (`project_no`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
