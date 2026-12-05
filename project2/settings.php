@@ -3,7 +3,7 @@
     $host = "localhost";
     $user = "root";
     $pwd = "";
-    $sql_db = "cgroup_project2";
+    $sql_db = "cgroup_db"; 
 
     // Configure MySQLi error reporting
     mysqli_report(MYSQLI_REPORT_OFF);
