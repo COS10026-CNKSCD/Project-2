@@ -1,4 +1,4 @@
-# G03 Clean Energy
+<img width="934" height="496" alt="image" src="https://github.com/user-attachments/assets/6e309ca5-4e45-48ce-8215-a9b02fd774fe" /># G03 Clean Energy
 
 ## 1. Project Overview
 
@@ -185,7 +185,10 @@ Click **HR Login** in the footer of any page.
 
 ### Home Page
 
-<!-- TODO: Insert screenshot. -->
+The Home page introduces C-Group with a hero banner, company statistics,
+featured projects, a solutions table and the latest news. The shared header,
+navigation and footer are loaded through PHP includes.
+<img width="934" height="496" alt="image" src="https://github.com/user-attachments/assets/4b9b0131-16cd-4a17-a3dc-5232bcad522c" />
 
 ### Job Listings
 
@@ -202,15 +205,24 @@ The example below shows one matching result for SOL01.
 
 ### Job Application Form
 
-<!-- TODO: Insert screenshot. -->
+The Job Application form lets applicants submit an Expression of Interest (EOI)
+for an available position. The data is validated on the server and saved to the
+MySQL `eoi` table.
+<img width="899" height="473" alt="image" src="https://github.com/user-attachments/assets/b0ea5518-26d6-4fa0-ac93-0ba685a6940a" />
 
 ### About Us
 
-<!-- TODO: Insert screenshot. -->
+The About Us page introduces the team and loads each member's role,
+contributions and quote dynamically from the MySQL `about` table.
+<img width="938" height="498" alt="image" src="https://github.com/user-attachments/assets/e0879dde-365b-418b-890a-c9a376a683ae" />
+
 
 ### HR Management
 
-<!-- TODO: Insert screenshot. -->
+The HR Login page lets HR managers sign in with a username and password.
+Passwords are verified against hashed values stored in the `users` table.
+<img width="903" height="387" alt="image" src="https://github.com/user-attachments/assets/a1d03ba9-4118-4c78-9824-1cbfba0a82ec" />
+
 
 ## 8. Team Members
 
