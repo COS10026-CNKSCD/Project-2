@@ -84,8 +84,18 @@ HR managers sign in through the HR Login link in the footer.
 
 ### HR Management System
 
-<!-- TODO: Describe application management, search, sorting,
-status updates, and deletion functionality. -->
+The HR management page lets authenticated HR managers review application
+records (EOIs), including applicant details and skills.
+
+- Search by job reference, first name, and/or last name; active filters are
+  applied together. Reset returns to the full list.
+- Sort results by an available application field in ascending or descending
+  order.
+- Change an application's status to "New", "Current", or "Final".
+- Permanently delete all applications for a job reference after confirming
+  the action.
+- Success and error messages report the outcome of status updates and
+  deletions.
 
 ## 3. Database
 
