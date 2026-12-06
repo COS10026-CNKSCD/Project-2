@@ -176,11 +176,10 @@ Click **HR Login** in the footer of any page.
 
 ## 9. Disclaimer
 
-This project was developed for educational and demonstration
+This project was developed for educational and demonstration purposes only. The website is not intended for real recruitment,
+and users should not submit real or sensitive personal information.
 
 ## 10. Links
 
 - GitHub repository: https://github.com/COS10026-CNKSCD/Project-2.git
 - Jira board: https://student-team-bgzfvh3f.atlassian.net/jira/software/projects/SCRUM/boards/1/backlog
-purposes only. The website is not intended for real recruitment,
-and users should not submit real or sensitive personal information.
