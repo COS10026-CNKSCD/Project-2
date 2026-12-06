@@ -25,9 +25,25 @@ the current page automatically.
 
 ### Job Listings and Search
 
-<!-- TODO: Describe dynamic job listings, job information,
-and keyword search functionality. -->
+The Jobs page dynamically displays available job positions using PHP
+and MySQL. Job information is stored in two related database tables:
+`jobs` and `job_items`.
 
+- Dynamic display of job titles, reference numbers, employment types,
+  descriptions, locations, salaries and reporting information.
+- Responsibilities, essential requirements and preferable requirements
+  organised by job reference and item type.
+- Keyword search across job titles, reference numbers, descriptions,
+  responsibilities and requirements.
+- Partial keyword matching using SQL `LIKE` and `EXISTS`.
+- Prepared statements to prevent SQL injection in search queries.
+- SQL wildcard escaping to treat user-entered `%` and `_` characters
+  as normal text.
+- Search result counts and user-friendly no-results messages.
+- View All Jobs functionality to reset the search.
+- Responsive job cards for different screen sizes.
+- Apply Now links to the online EOI application form.
+  
 ### Job Application System (EOI)
 
 The website provides an online Expression of Interest (EOI)
@@ -79,6 +95,26 @@ job listings, job applications, team information, and HR accounts.
 The database is designed to reduce data redundancy,
 maintain data integrity, and support efficient data management.
 
+| Table | Purpose |
+|---|---|
+| `jobs` | Stores general job information |
+| `job_items` | Stores job responsibilities and requirements |
+| `eoi` | Stores job applications |
+| `eoi_skills` | Stores applicants' selected technical skills |
+| `about` | Stores team member information |
+| `users` | Stores HR user accounts |
+
+The database uses primary keys and foreign keys to maintain data
+integrity.
+
+Key one-to-many relationships:
+
+- `jobs` → `job_items`
+- `eoi` → `eoi_skills`
+
+All database-driven pages use a shared database connection through
+`settings.php`.
+
 ## 4. Security and Data Validation
 
 The website implements several security mechanisms to improve
@@ -93,6 +129,8 @@ data reliability and reduce common web application vulnerabilities.
 - Session ID regenerated after a successful login.
 - The login form shows the same error message for a wrong username or
   password, so it does not reveal which one is incorrect.
+- SQL wildcard escaping to prevent unintended wildcard matching in job searches.
+- Database exception handling with server-side error logging and user-friendly error messages.
 
 <!-- TODO: Add other implemented security features related
 to HR management. -->
@@ -151,7 +189,16 @@ Click **HR Login** in the footer of any page.
 
 ### Job Listings
 
-<!-- TODO: Insert screenshot. -->
+The Jobs page displays available job positions dynamically
+using PHP and MySQL.
+<img width="2048" height="1178" alt="image" src="https://github.com/user-attachments/assets/181bd7c1-8296-4634-83e9-3055d1dea10a" />
+
+### Job Search
+
+Users can search for available jobs by entering keywords.
+The example below shows one matching result for SOL01.
+<img width="2048" height="1173" alt="image" src="https://github.com/user-attachments/assets/7531075c-4116-4629-8985-d39f990812a9" />
+
 
 ### Job Application Form
 
