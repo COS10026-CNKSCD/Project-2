@@ -121,6 +121,8 @@ The website implements several security mechanisms to improve
 data reliability and reduce common web application vulnerabilities.
 
 - Server-side input validation and sanitisation.
+- CSRF protection uses a session-bound `csrf_token` for state-changing POST requests.
+- Submitted CSRF tokens are validated using timing-safe `hash_equals()` comparison.
 - Prepared statements to mitigate SQL injection.
 - HTML output escaping to mitigate cross-site scripting (XSS).
 - Session-based temporary storage of application form data.
@@ -131,6 +133,7 @@ data reliability and reduce common web application vulnerabilities.
   password, so it does not reveal which one is incorrect.
 - SQL wildcard escaping to prevent unintended wildcard matching in job searches.
 - Database exception handling with server-side error logging and user-friendly error messages.
+
 
 <!-- TODO: Add other implemented security features related
 to HR management. -->
