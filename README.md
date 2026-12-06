@@ -1,4 +1,4 @@
-<img width="934" height="496" alt="image" src="https://github.com/user-attachments/assets/6e309ca5-4e45-48ce-8215-a9b02fd774fe" /># G03 Clean Energy
+# G03 Clean Energy
 
 ## 1. Project Overview
 
